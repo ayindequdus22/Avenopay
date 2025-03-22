@@ -1,4 +1,4 @@
-package com.example.avenopay
+package com.avenotrust.app
 
 import io.flutter.embedding.android.FlutterActivity
 

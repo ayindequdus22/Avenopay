@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:avenopay/gen/fonts.gen.dart';
 import 'package:avenopay/routes.dart';
 import 'package:avenopay/utils/color_utils.dart';
 import 'package:avenopay/utils/common_utils.dart';
@@ -12,14 +13,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_utils/src/platform/platform.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:lehttp_overrides/lehttp_overrides.dart';
 
 import 'data/api/api_helper.dart';
 import 'data/api/app_api_helper.dart';
-import 'data/api/env/env.dart';
 import 'data/app_data_manager.dart';
 import 'data/data_manager.dart';
 import 'data/database/app_database_helper.dart';
@@ -112,7 +111,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       splashFactory: NoSplash.splashFactory,
       primaryColor: ColorUtils.WhiteColor,
       scaffoldBackgroundColor: ColorUtils().BackgroundColor,
-      fontFamily: CommonUtils.fontFamily,
+      fontFamily: FontFamily.dmsans,
       cardTheme: CardTheme(elevation: 3, color: Color(0xFFFFFFFF), surfaceTintColor: Color(0xFFFFFFFF), shadowColor: Color(0x4F000000)),
       inputDecorationTheme: InputDecorationTheme(
         contentPadding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
@@ -135,7 +134,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         brightness: Brightness.dark,
         primaryColor: ColorUtils.BlackColor,
         scaffoldBackgroundColor: ColorUtils().BackgroundColor,
-        fontFamily: CommonUtils.fontFamily,
+        fontFamily: FontFamily.dmsans,
         splashFactory: NoSplash.splashFactory,
         cardTheme: CardTheme(elevation: 3, color: Color(0xFF282828), surfaceTintColor: Color(0xFF282828), shadowColor: Color(0x4F000000)),
         inputDecorationTheme: InputDecorationTheme(
