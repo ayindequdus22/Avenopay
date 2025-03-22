@@ -1,3 +1,5 @@
+import 'package:avenopay/features/onboarding/onboarding.dart';
+import 'package:avenopay/utils/route_constants.dart';
 import 'package:get/get.dart';
 
 
@@ -5,6 +7,6 @@ class Routes {
   static Duration duration = Duration(milliseconds: 200);
   static Transition transition = Transition.rightToLeft;
   static final List<GetPage> pageRouteDataList = [
-    // GetPage(name: RouteConstants.ONBOARDING, transition: transition, transitionDuration: duration, page: () => OnBoarding()),
+    GetPage(name: RouteConstants.ONBOARDING, transition: transition, transitionDuration: duration, page: () => Onboarding()),
   ];
 }

@@ -168,7 +168,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           ],
           child: GetMaterialApp(
             navigatorKey: Get.key,
-            title: "Avenopay",
+            title: "Avenotrust",
             debugShowCheckedModeBanner: false,
             themeMode: (!isDarkMode) ? ThemeMode.light : ThemeMode.dark,
             theme: lightThemeData,

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ColorUtils {
-  static const PrimaryColor = Color(0xFFe98a41);
-  static const PrimaryLightColor = Color(0xFFFCBAA2);
+  static const PrimaryColor = Color(0xFF6a0066);
+  static const PrimaryLightColor = Color(0xFFba68c8);
   static const SecondaryColor = Color(0xFF080808);
   static const LoadingOverlayColor = Color(0xFFEAEAEA);
   Color AppBarBackgroundColor = (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF010E0E);
