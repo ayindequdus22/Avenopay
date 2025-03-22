@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class ColorUtils {
+  static const PrimaryColor = Color(0xFFe98a41);
+  static const PrimaryLightColor = Color(0xFFFCBAA2);
+  static const SecondaryColor = Color(0xFF080808);
+  static const LoadingOverlayColor = Color(0xFFEAEAEA);
+  Color AppBarBackgroundColor = (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF010E0E);
+  Color BackgroundColor = (!Get.isDarkMode) ? Color(0xFFF0F0F0) : Color(0xFF323232);
+  Color BackgroundOverlayColor = (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF000000);
+
+  Color InverseBackgroundColor = (Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF080808);
+  Color InverseActiveTextColor = (Get.isDarkMode) ? Color(0xFF010E0E) : Color(0xFFFFFFFF);
+
+  Color SystemNavigationBarColor = (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0XFF171717);
+  Color CardBackgroundColor = (!Get.isDarkMode) ? Color(0xFFFCFCFC) : Color(0xFF171717);
+  Color BottomSheetBackgroundColor = (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF161616);
+  Color ActiveColor = (!Get.isDarkMode) ? Color(0xFF010E0E) : Color(0xFFFFFFFF);
+  Color OutlineColor = (!Get.isDarkMode) ? Color(0xFFEB5C25) : Color(0xFFB5B5B5);
+  Color InActiveColor = (!Get.isDarkMode) ? Color(0xFF848484) : Color(0xFF9C9C9C);
+  Color TextFieldTitleColor = (!Get.isDarkMode) ? Color(0xFF616161) : Color(0xFFE4E4E4);
+  Color TextFieldHintColor = (!Get.isDarkMode) ? Color(0xFFAAAAAA) : Color(0xFFE4E4E4);
+  Color ButtonBackgroundColor = (!Get.isDarkMode) ? Color(0xFFAAAAAA) : Color(0xFF171717);
+  Color TextFieldBackgroundColor = (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF171717);
+  Color TextFieldBorderColor = (!Get.isDarkMode) ? Color(0xFFE2E2E2) : Color(0xFF171717);
+  Color TextFieldDisableBackgroundColor = (!Get.isDarkMode) ? Color(0xFFFAFAFA) : Color(0xFF282828);
+  Color TextFieldErrorColor = (!Get.isDarkMode) ? Color(0xFFCF000F) : Color(0xFFCF000F);
+
+  static const WhiteColor = Color(0xFFFFFFFF);
+  static const BlackColor = Color(0xFF000000);
+  static const GraySlightColor = Color(0xFFEDEDED);
+  static const GrayDarkColor = Color(0xFFAAA9AB);
+  static const GreenLightColor = Color(0xFF0EAC14);
+  static const RedColor = Color(0xFFD01103);
+  static const YellowColor = Color(0xFFF8C256);
+  static const FocusedTextFieldBorder = Color(0xFF161616);
+
+  //Custom Flushbar Colors
+  static const FlushbarSuccessColor = Color(0xff2D6A4F);
+  static const FlushbarInfoColor = Color(0xffFCA652);
+  static const FlushbarErrorColor = Color(0xffc72c41);
+  static const FlushbarWarningColor = Color(0xFFF0541E);
+  static const FlushbarTextColor = Color(0xFFffffff);
+}
