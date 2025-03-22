@@ -147,7 +147,7 @@ flutter:
   fonts:
     - family: DMSANS
       fonts:
-        - assets: fonts/DMSans-VariableFont_opsz,wght.ttf
+        - asset: fonts/DMSans-VariableFont_opsz,wght.ttf
 
 flutter_gen:
   output: lib/gen/

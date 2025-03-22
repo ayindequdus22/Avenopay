@@ -5,7 +5,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_custom_tabs/flutter_custom_tabs.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:money_formatter/money_formatter.dart';
 import 'package:get_storage/get_storage.dart';
@@ -15,9 +14,10 @@ import 'color_utils.dart';
 class CommonUtils {
   static void getSystemUIOverlayStyle(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarBrightness: Brightness.light, //status bar brigtness
-      statusBarIconBrightness: Brightness.light, //status barIcon Brightness
-      systemNavigationBarColor: ColorUtils().SystemNavigationBarColor, //navigation background color
+      statusBarBrightness: (!Get.isDarkMode) ? Brightness.dark : Brightness.light, //status bar brigtness
+      statusBarIconBrightness: (!Get.isDarkMode) ? Brightness.dark : Brightness.light, //status barIcon Brightness
+      statusBarColor: Colors.transparent,
+      systemNavigationBarColor: ColorUtils().BackgroundColor, //navigation background color
       systemNavigationBarDividerColor: Colors.transparent, //Navigation bar divider color
       systemNavigationBarIconBrightness: (!Get.isDarkMode) ? Brightness.dark : Brightness.light, //navigation bar icon
     ));
@@ -32,8 +32,6 @@ class CommonUtils {
       FocusScope.of(context).requestFocus(new FocusNode());
     }
   }
-
-  static String fontFamily = "EuclidCirclar";
 
   static Future<String> getLoginToken() async {
     GetStorage getStorage = GetStorage();

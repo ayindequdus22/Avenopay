@@ -3,11 +3,11 @@ import 'package:get/get.dart';
 
 class ColorUtils {
   static const PrimaryColor = Color(0xFF6a0066);
-  static const PrimaryLightColor = Color(0xFFba68c8);
+  static const PrimaryLightColor = Color(0xFFf0e6f0);
   static const SecondaryColor = Color(0xFF080808);
   static const LoadingOverlayColor = Color(0xFFEAEAEA);
   Color AppBarBackgroundColor = (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF010E0E);
-  Color BackgroundColor = (!Get.isDarkMode) ? Color(0xFFF0F0F0) : Color(0xFF323232);
+  Color BackgroundColor = (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF323232);
   Color BackgroundOverlayColor = (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF000000);
 
   Color InverseBackgroundColor = (Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF080808);
@@ -31,6 +31,7 @@ class ColorUtils {
   static const BlackColor = Color(0xFF000000);
   static const GraySlightColor = Color(0xFFEDEDED);
   static const GrayDarkColor = Color(0xFFAAA9AB);
+  static const BlueColor = Color(0xFF0065ff);
   static const GreenLightColor = Color(0xFF0EAC14);
   static const RedColor = Color(0xFFD01103);
   static const YellowColor = Color(0xFFF8C256);

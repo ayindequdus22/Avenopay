@@ -62,6 +62,13 @@ class CommonViewUtils {
     );
   }
 
+  static Widget buildCommonPadding({EdgeInsets? edgeInsets, required Widget child}) {
+    return Padding(
+      padding: edgeInsets ?? EdgeInsets.symmetric(vertical: 12.h, horizontal: 17.w),
+      child: child,
+    );
+  }
+
   static Widget getTextFieldErrorHint(RxString errorValidation) {
     return (errorValidation.isNotEmpty)
         ? Padding(
@@ -78,7 +85,7 @@ class CommonViewUtils {
       Text(title, style: TextStyle(fontSize: 18.sp, fontWeight: FontWeightUtils.LightBold))
     ]);
   }
-  
+
   static Widget buildAuthAppBar({required bool showBackButton, EdgeInsets? padding, String? title, Widget? optionWidget}) {
     return Padding(
       padding: padding ?? EdgeInsets.symmetric(vertical: 12.h, horizontal: 20.w),
@@ -121,7 +128,7 @@ class CommonViewUtils {
     return CachedNetworkImage(imageUrl: imageUrl, width: width, height: height, fit: fit, placeholder: (context, url) => Container(width: 45.w, height: 45.h, decoration: BoxDecoration(shape: BoxShape.circle, color: ColorUtils.GraySlightColor), padding: EdgeInsets.symmetric(horizontal: 12.w), child: Shimmer.fromColors(baseColor: ColorUtils.PrimaryLightColor, highlightColor: ColorUtils.PrimaryColor, child: Image.asset("assets/bmm_mobile_logo.png"))), errorWidget: (context, url, error) => Container(width: 45.w, height: 45.h, decoration: BoxDecoration(shape: BoxShape.circle, color: ColorUtils.GraySlightColor), padding: EdgeInsets.symmetric(horizontal: 12.w), child: Image.asset("assets/bmm_mobile_logo.png", color: ColorUtils.PrimaryColor)), imageBuilder: (context, imageProvider) => Container(width: 45.w, height: 45.h, decoration: BoxDecoration(shape: BoxShape.circle, image: DecorationImage(image: imageProvider, fit: BoxFit.cover))));
   }
 
-  static Widget  RoundedSquareCachedNetworkImage({required String imageUrl, double? width, double? height, double? radius, BoxFit? fit}) {
+  static Widget RoundedSquareCachedNetworkImage({required String imageUrl, double? width, double? height, double? radius, BoxFit? fit}) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(6.r),
       child: CachedNetworkImage(imageUrl: imageUrl, width: width, height: height, fit: fit, placeholder: (context, url) => Container(width: 45.w, height: 45.h, decoration: BoxDecoration(shape: BoxShape.rectangle, color: ColorUtils.GraySlightColor), padding: EdgeInsets.symmetric(horizontal: 12.w), child: Shimmer.fromColors(baseColor: ColorUtils.PrimaryLightColor, highlightColor: ColorUtils.PrimaryColor, child: Image.asset("assets/bmm_mobile_logo.png"))), errorWidget: (context, url, error) => Container(width: 45.w, height: 45.h, decoration: BoxDecoration(shape: BoxShape.rectangle, color: ColorUtils.GraySlightColor), padding: EdgeInsets.symmetric(horizontal: 12.w), child: Image.asset("assets/bmm_mobile_logo.png", color: ColorUtils.PrimaryColor)), imageBuilder: (context, imageProvider) => Container(width: 45.w, height: 45.h, decoration: BoxDecoration(shape: BoxShape.rectangle, borderRadius: BorderRadius.circular(radius ?? 6.r), image: DecorationImage(image: imageProvider, fit: fit ?? BoxFit.cover)))),
@@ -138,7 +145,7 @@ class CommonViewUtils {
         CommonUtils.closeKeyboard(context);
         onClick();
       },
-      style: ElevatedButton.styleFrom(backgroundColor: ColorUtils.PrimaryColor, minimumSize: Size(double.infinity, 60.h), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)), elevation: 0),
+      style: ElevatedButton.styleFrom(backgroundColor: ColorUtils.PrimaryColor, minimumSize: Size(double.infinity, 60.h), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100.r)), elevation: 0),
       child: Text(title, style: TextStyle(fontSize: 16.sp, color: ColorUtils.WhiteColor, fontWeight: FontWeightUtils.LightBold)),
     );
   }

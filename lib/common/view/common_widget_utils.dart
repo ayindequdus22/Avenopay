@@ -212,7 +212,7 @@ class CommonWidgetUtils<T extends BaseViewModel> {
         ));
   }
 
-  Widget buildGenericTextField(BuildContext context, T viewModel, String? title, String? subtitle, String hint, TextEditingController genericController, bool enabled, TextInputType textInputType, List<TextInputFormatter>? inputFormatters) {
+  Widget buildGenericTextField(BuildContext context, T viewModel, String? title, String? subtitle, String hint, TextEditingController genericController, bool enabled, TextInputType textInputType, List<TextInputFormatter>? inputFormatters, { Widget? prefixIcon, Widget? suffixIcon}) {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -222,7 +222,7 @@ class CommonWidgetUtils<T extends BaseViewModel> {
               enabled: enabled,
               maxLines: (textInputType == TextInputType.multiline) ? null : 1,
               style: TextStyle(fontSize: 16.sp, color: ColorUtils().ActiveColor, fontWeight: FontWeightUtils.LightRegular),
-              decoration: InputDecoration(hintText: hint, focusedBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)), floatingLabelBehavior: FloatingLabelBehavior.never, fillColor: ColorUtils().TextFieldBackgroundColor, enabledBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor))),
+              decoration: InputDecoration(hintText: hint, prefixIcon: prefixIcon, suffixIcon: suffixIcon, focusedBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)), floatingLabelBehavior: FloatingLabelBehavior.never, fillColor: ColorUtils().TextFieldBackgroundColor, enabledBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor))),
               inputFormatters: inputFormatters,
               keyboardType: textInputType,
               onChanged: (genericText) {

@@ -17,6 +17,7 @@ import 'common_widget_utils.dart';
 
 class BottomSheetViewUtils {
   static Future<void> CustomModalBottomSheet<T extends BaseViewModel>({required BuildContext context, required bool showFullBottomSheet, bool? isDismissible, required Widget child}) {
+    CommonUtils.closeKeyboard(context);
     return Get.bottomSheet(
         Stack(
           alignment: Alignment.bottomCenter,

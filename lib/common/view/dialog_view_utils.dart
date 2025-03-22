@@ -1,5 +1,6 @@
 import 'dart:ffi';
 
+import 'package:avenopay/gen/fonts.gen.dart';
 import 'package:blur/blur.dart';
 import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/utils/common_utils.dart';
@@ -63,7 +64,7 @@ class DialogViewUtils {
                 padding: 7.padA,
                 decoration: BoxDecoration(shape: BoxShape.circle, image: DecorationImage(image: AssetImage("assets/bmm_mobile_logo.png"), fit: BoxFit.contain), color: ColorUtils.PrimaryColor.withOpacity(0.15)),
               )),
-          Text(title, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeightUtils.LightBold, fontFamily: CommonUtils.fontFamily, fontSize: 17.sp)),
+          Text(title, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeightUtils.LightBold, fontFamily: FontFamily.dmsans, fontSize: 17.sp)),
           SizedBox(height: 6.h),
           Text(subTitle, textAlign: TextAlign.center, style: TextStyle(fontSize: 15.sp, color: ColorUtils().InActiveColor)),
           SizedBox(height: 25.h),
