@@ -155,7 +155,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       SplashScreenUtils.remove();
     });
     return ScreenUtilInit(
-      designSize: Size(428, 959),
+      designSize: Size(390, 844),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
