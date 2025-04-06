@@ -14,7 +14,7 @@ class SignInViewModel extends BaseViewModel {
     if (hasUserLogin) {
       return RouteConstants.DASHBOARD;
     } else {
-      return RouteConstants.ONBOARDING;
+      return RouteConstants.SPLASH;
     }
   }
 
