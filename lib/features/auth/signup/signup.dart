@@ -2,6 +2,7 @@ import 'package:avenopay/base/base_view.dart';
 import 'package:avenopay/common/view/bottom_sheet_view_utils.dart';
 import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/common/view/common_widget_utils.dart';
+import 'package:avenopay/features/auth/signup/screens/enter_password.dart';
 import 'package:avenopay/features/auth/signup/signup_view_model.dart';
 import 'package:avenopay/gen/assets.gen.dart';
 import 'package:avenopay/gen/fonts.gen.dart';
@@ -9,6 +10,7 @@ import 'package:avenopay/utils/color_utils.dart';
 import 'package:avenopay/utils/data_utils.dart';
 import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
+import 'package:avenopay/utils/route_constants.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,24 +27,39 @@ class Signup extends StatelessWidget {
   Widget _buildView(BuildContext context, SignupViewModel viewModel) {
     return Scaffold(
       body: SafeArea(
-        child: CommonViewUtils.buildCommonPadding(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text('Step ${viewModel.signUpStep.value}/3', style: TextStyle(fontSize: 14.sp)),
-                InkWell(
-                  onTap: () => Get.back(),
-                  child: Icon(Icons.close_rounded, size: 25.dm),
-                ),
-              ],
+        child: Stack(
+          children: [
+            CommonViewUtils.buildCommonPadding(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    20.sbH,
+                    Text(
+                      'NEW USERS',
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: ColorUtils.Grey400,
+                        fontWeight: FontWeightUtils.LightRegular,
+                      ),
+                    ),
+                    8.sbH,
+                    Expanded(
+                      child: Visibility(
+                          visible: viewModel.signUpStep.value == 1,
+                          child: _buildDetailsEntry(context, viewModel)),
+                    )
+                  ]),
             ),
-            25.sbH,
-            Expanded(
-              child: Visibility(visible: viewModel.signUpStep.value == 1, child: _buildDetailsEntry(context, viewModel)),
-            )
-          ]),
+            Positioned(
+              bottom: 0,
+              width: MediaQuery.of(context).size.width,
+              child: Image.asset(
+                'assets/auth_ellipse.png',
+                fit: BoxFit.cover,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -53,100 +70,177 @@ class Signup extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          "Create an account",
-          style: TextStyle(fontWeight: FontWeightUtils.LightBold, fontSize: 22.sp),
+          "Let's set up your account",
+          style: TextStyle(
+            fontWeight: FontWeightUtils.Regular,
+            fontSize: 28.sp,
+            color: ColorUtils.Grey900,
+          ),
         ),
-        RichText(
-          text: TextSpan(
-              text: "Already have an account? ",
-              children: [
-                TextSpan(text: "Login", recognizer: TapGestureRecognizer()..onTap = null, style: TextStyle(color: ColorUtils.BlueColor))
-              ],
-              style: TextStyle(fontSize: 15.sp, color: ColorUtils().InActiveColor, fontFamily: FontFamily.dmsans)),
+        GestureDetector(
+          onTap: () => Get.toNamed(RouteConstants.SIGNIN),
+          child: RichText(
+            text: TextSpan(
+                text: "Already have an account? ",
+                children: [
+                  TextSpan(
+                      text: "Login",
+                      recognizer: TapGestureRecognizer()..onTap = null,
+                      style: TextStyle(
+                        color: ColorUtils.BlueColor,
+                        fontWeight: FontWeightUtils.LightRegular,
+                        fontSize: 16.sp,
+                      ))
+                ],
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  color: ColorUtils.Grey400,
+                  fontWeight: FontWeightUtils.LightRegular,
+                  fontFamily: FontFamily.sfprodisplay
+                )),
+          ),
         ),
         25.sbH,
-        _buildUserDetailEntryDropDown(context, viewModel),
+        _buildUserDetailEntry(context, viewModel),
+        32.sbH,
+        _buildTermsView(context, viewModel),
+        32.sbH,
+        _buildGoogleSignupBox(context),
         Spacer(),
-        _buildTermsView(context, viewModel)
       ],
     );
   }
 
-  Widget _buildUserDetailEntryDropDown(BuildContext context, SignupViewModel viewModel) {
-    return CommonWidgetUtils<SignupViewModel>().buildGenericTextField(context, viewModel, null, null, viewModel.selectedDetailEntryTypeListener.value.hint, viewModel.userDetailsController, true, (viewModel.selectedDetailEntryTypeListener.value.value == "phone") ? TextInputType.phone : TextInputType.emailAddress, null,
-        prefixIcon: Icon(viewModel.selectedDetailEntryTypeListener.value.icon, size: 20.dm),
-        suffixIcon: InkWell(
-          onTap: () {
-            BottomSheetViewUtils.CustomModalBottomSheet(context: context, showFullBottomSheet: true, child: _buildUserDetailEntryDropDownBottomSheetView(context, viewModel));
-          },
-          child: Icon(Icons.arrow_drop_down, size: 25.dm),
-        ));
+  Widget _buildUserDetailEntry(
+      BuildContext context, SignupViewModel viewModel) {
+    return Column(
+      children: [
+        CommonWidgetUtils().buildCreateAccountTextField(
+            context,
+            viewModel,
+            "First Name",
+            "*",
+            true,
+            "First Name",
+            viewModel.firstnameController,
+            TextInputType.text,
+            null),
+        16.sbH,
+        CommonWidgetUtils().buildCreateAccountTextField(
+            context,
+            viewModel,
+            "Last Name",
+            "*",
+            true,
+            "Last Name",
+            viewModel.lastnameController,
+            TextInputType.text,
+            null),
+        16.sbH,
+        CommonWidgetUtils().buildPhoneNumberTextField(
+          context,
+          viewModel,
+          "Phone number",
+          null,
+          "Enter mobile number",
+          viewModel.phoneNumberController,
+          true,
+          null,
+        ),
+      ],
+    );
   }
 
   Widget _buildTermsView(BuildContext context, SignupViewModel viewModel) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Checkbox(value: viewModel.termsListener.value, side: BorderSide(color: ColorUtils.GrayDarkColor), activeColor: ColorUtils.PrimaryColor, onChanged: (value) => viewModel.termsListener.value = value!),
-            7.sbW,
-            Expanded(
-              child: RichText(
-                  text: TextSpan(text: 'By clicking "', style: TextStyle(fontFamily: FontFamily.dmsans, fontSize: 14.sp, color: ColorUtils().InActiveColor), children: [
-                TextSpan(text: 'Agree and continue', style: TextStyle(color: ColorUtils.BlueColor)),
-                TextSpan(text: '" I agree to Avenopay\'s '),
-                TextSpan(text: 'Privacy policy', style: TextStyle(color: ColorUtils.BlueColor)),
-                TextSpan(text: ' and '),
-                TextSpan(text: 'Terms of Use', style: TextStyle(color: ColorUtils.BlueColor)),
-              ])),
-            ),
-          ],
-        ),
+        RichText(
+            text: TextSpan(
+                text: 'By continuing, you agree to Avenotrust\'s "',
+                style: TextStyle(
+                    fontFamily: FontFamily.sfprodisplay,
+                    fontSize: 14.sp,
+                    color: ColorUtils().InActiveColor),
+                children: [
+              TextSpan(
+                  text: 'Privacy Policy',
+                  style: TextStyle(color: ColorUtils.BlueColor)),
+              TextSpan(text: ' and '),
+              TextSpan(
+                  text: 'Terms of Use',
+                  style: TextStyle(color: ColorUtils.BlueColor)),
+            ])),
+        // ),
+        //   ],
+        // ),
         20.sbH,
         Hero(
           tag: "get-started-ref",
-          child: CommonViewUtils.buildPrimaryButton(context, "Agree and continue", () => null),
+          child: CommonViewUtils.buildOnboardingButton(
+            onClick: () => Get.to(() => EnterPasswordScreen()),
+            text: "Continue",
+            color: ColorUtils.PrimaryColor,
+            textColor: ColorUtils.WhiteColor,
+          ),
         )
       ],
     );
   }
 
-  Widget _buildUserDetailEntryDropDownBottomSheetView(BuildContext context, SignupViewModel viewModel) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 18.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget _buildGoogleSignupBox(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+      decoration: BoxDecoration(
+          color: ColorUtils.WhiteColor,
+          borderRadius: BorderRadius.circular(8.r),
+          boxShadow: [
+            BoxShadow(
+              offset: Offset(0, 5),
+              blurRadius: 20,
+              spreadRadius: 0,
+              color: Color.fromARGB(10, 141, 89, 181),
+            )
+          ]),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text("Select verification method", textAlign: TextAlign.center, style: TextStyle(fontSize: 22.sp, fontWeight: FontWeightUtils.LightBold)),
-          25.sbH,
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: DataUtils.userDetailEntryTypeList.map((entryModel) {
-              return InkWell(
-                onTap: () {
-                  viewModel.selectedDetailEntryTypeListener.value = entryModel;
-                  Get.back();
-                },
-                child: Container(
-                  decoration: BoxDecoration(color: (viewModel.selectedDetailEntryTypeListener.value == entryModel) ? ColorUtils.GraySlightColor : Colors.transparent, borderRadius: 10.rnd),
-                  padding: EdgeInsets.symmetric(vertical: 13.h, horizontal: 18.w),
-                  margin: EdgeInsets.only(bottom: 14.h),
-                  child: Row(
-                    children: [
-                      Icon(entryModel.icon, size: 23.dm, color: ColorUtils().InActiveColor),
-                      15.sbW,
-                      Text(
-                        entryModel.hint,
-                        style: TextStyle(fontSize: 18.sp, color: ColorUtils().InActiveColor),
-                      )
-                    ],
-                  ),
-                ),
-              );
-            }).toList(),
+          Container(
+            width: 48.w,
+            height: 48.h,
+            decoration: BoxDecoration(
+              color: ColorUtils.WhiteColor,
+              borderRadius: BorderRadius.circular(8.r),
+            ),
+            child: Image.asset('assets/devicon_google.png'),
           ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Sign up with Google',
+                style: TextStyle(
+                  color: ColorUtils.Grey900,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeightUtils.Regular,
+                ),
+              ),
+              Text(
+                'Use your personals details to create an \naccount with Avenotrust',
+                style: TextStyle(
+                  color: ColorUtils.Grey400,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeightUtils.LightRegular,
+                ),
+              ),
+            ],
+          ),
+          Icon(
+            Icons.arrow_forward_ios_rounded,
+            color: ColorUtils.Grey900,
+            size: 24.sp,
+          )
         ],
       ),
     );
