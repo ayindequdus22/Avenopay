@@ -1,14 +1,12 @@
 import 'package:avenopay/common/view/common_view_utils.dart';
-import 'package:avenopay/features/auth/signup/signup.dart';
+import 'package:avenopay/features/auth/signup/screens/create_account.dart';
 import 'package:avenopay/gen/assets.gen.dart';
 import 'package:avenopay/gen/fonts.gen.dart';
 import 'package:avenopay/utils/color_utils.dart';
 import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
-import 'package:avenopay/utils/route_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 
 class Intro extends StatelessWidget {
   const Intro({super.key});
@@ -32,7 +30,7 @@ class Intro extends StatelessWidget {
                     child: CommonViewUtils.buildPrimaryButton(
                       context,
                       "Get started",
-                      () => Navigator.push(context, MaterialPageRoute(builder: (p0)=> Signup())),
+                      () => Navigator.push(context, MaterialPageRoute(builder: (p0)=> CreateAccountScreen())),
                     )),
                 10.sbH,
                 CommonViewUtils.buildCustomButton(
@@ -48,7 +46,7 @@ class Intro extends StatelessWidget {
                           children: [
                             TextSpan(text: "Login", style: TextStyle(color: ColorUtils.PrimaryColor, fontWeight: FontWeightUtils.LightBold))
                           ],
-                          style: TextStyle(fontFamily: FontFamily.dmsans, color: ColorUtils().ActiveColor, fontSize: 13.sp),
+                          style: TextStyle(fontFamily: FontFamily.sfprodisplay, color: ColorUtils().ActiveColor, fontSize: 13.sp),
                         )
                       ]),
                       textAlign: TextAlign.center),
