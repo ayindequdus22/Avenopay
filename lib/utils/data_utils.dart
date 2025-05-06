@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 
 class DataUtils {
   static List<OnboardingModel> onboardingList = [
-    OnboardingModel(image: Assets.onboarding_side_1, title: "One place for all finance needs", description: "Send money, pay bills, buy data, and even earn rewards"),
-    OnboardingModel(image: Assets.onboarding_slide_2, title: "Reliable channel for bookings", description: "Betting, flight booking,  with all unique receipts on successful payments "),
-    OnboardingModel(image: Assets.onboarding_slide_3, title: "Save funds, withdraw later", description: "Customers can save funds on the app and withdraw anytime they want"),
+    OnboardingModel(image: Assets.onboarding_side_1, title: "Enjoy all round smooth payments", description: "No more using multiple apps, you can use Aveno for transfers, bill payments, business or savings."),
+    OnboardingModel(image: Assets.onboarding_slide_2, title: "Buy airtime and mobile data with ease", description: "Instantly recharge your phone or top up data for yourself and others—anytime, anywhere."),
+    OnboardingModel(image: Assets.onboarding_slide_3, title: "Shop anywhere, cancel subscriptions anytime", description: "Subscribe to your favorite services, and retain total control over your payments."),
   ];
 
   static List<DetailEntrySelectionModel> userDetailEntryTypeList = [
