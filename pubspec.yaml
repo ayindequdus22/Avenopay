@@ -114,6 +114,8 @@ dependencies:
   file_picker: ^8.1.3
   #http
   http: ^1.3.0
+  camera: ^0.11.1
+  lottie: ^2.7.0
 
 dev_dependencies:
   flutter_test:
@@ -143,11 +145,20 @@ flutter:
   assets:
     - assets/
     - assets/onboarding/
+    - assets/animations/
 
   fonts:
-    - family: DMSANS
+    - family: SF Pro Display
       fonts:
-        - asset: fonts/DMSans-VariableFont_opsz,wght.ttf
+        - asset: fonts/SFPRODISPLAYULTRALIGHTITALIC.OTF
+        - asset: fonts/SFPRODISPLAYTHINITALIC.OTF
+        - asset: fonts/SFPRODISPLAYSEMIBOLDITALIC.OTF
+        - asset: fonts/SFPRODISPLAYREGULAR.OTF
+        - asset: fonts/SFPRODISPLAYMEDIUM.OTF
+        - asset: fonts/SFPRODISPLAYLIGHTITALIC.OTF
+        - asset: fonts/SFPRODISPLAYHEAVYITALIC.OTF
+        - asset: fonts/SFPRODISPLAYBOLD.OTF
+        - asset: fonts/SFPRODISPLAYBLACKITALIC.OTF
 
 flutter_gen:
   output: lib/gen/

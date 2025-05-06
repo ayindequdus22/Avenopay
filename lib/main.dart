@@ -111,7 +111,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       splashFactory: NoSplash.splashFactory,
       primaryColor: ColorUtils.WhiteColor,
       scaffoldBackgroundColor: ColorUtils().BackgroundColor,
-      fontFamily: FontFamily.dmsans,
+      fontFamily: FontFamily.sfprodisplay,
       cardTheme: CardTheme(elevation: 3, color: Color(0xFFFFFFFF), surfaceTintColor: Color(0xFFFFFFFF), shadowColor: Color(0x4F000000)),
       inputDecorationTheme: InputDecorationTheme(
         contentPadding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
@@ -134,7 +134,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         brightness: Brightness.dark,
         primaryColor: ColorUtils.BlackColor,
         scaffoldBackgroundColor: ColorUtils().BackgroundColor,
-        fontFamily: FontFamily.dmsans,
+        fontFamily: FontFamily.sfprodisplay,
         splashFactory: NoSplash.splashFactory,
         cardTheme: CardTheme(elevation: 3, color: Color(0xFF282828), surfaceTintColor: Color(0xFF282828), shadowColor: Color(0x4F000000)),
         inputDecorationTheme: InputDecorationTheme(

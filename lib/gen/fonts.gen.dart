@@ -12,4 +12,5 @@ class FontFamily {
 
   /// Font family: DMSANS
   static const String dmsans = 'DMSANS';
+  static const String sfprodisplay = 'SF PRO DISPLAY';
 }
