@@ -6,7 +6,6 @@ import 'package:avenopay/utils/color_utils.dart';
 import 'package:avenopay/utils/data_utils.dart';
 import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/route_constants.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -23,26 +22,66 @@ class Onboarding extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: CommonViewUtils.buildCommonPadding(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             _buildScrollProgressIndicator(viewModel),
-            25.sbH,
+            24.sbH,
             Expanded(
               child: PageView(
                 controller: viewModel.pageController,
-                onPageChanged: (value) => viewModel.currentPageIndex.value = value,
-                children: DataUtils.onboardingList.map((model) => OnboardingAdapter(onboardingModel: model)).toList(),
+                onPageChanged: (value) =>
+                    viewModel.currentPageIndex.value = value,
+                children: DataUtils.onboardingList
+                    .map((model) => OnboardingAdapter(onboardingModel: model))
+                    .toList(),
               ),
             ),
             Align(
               alignment: Alignment.center,
-              child: InkWell(
-                onTap: () {
-                  Get.toNamed(RouteConstants.INTRO);
-                },
-                child: Text((viewModel.currentPageIndex.value == 2)? "Get started" :"Skip", style: TextStyle(fontSize: 16.sp, color: ColorUtils.PrimaryColor)),
-              ),
+              child: (viewModel.currentPageIndex.value == 2)
+                  ? CommonViewUtils.buildOnboardingButton(
+                      text: "Get started",
+                      color: ColorUtils.PrimaryColor,
+                      textColor: ColorUtils.WhiteColor,
+                      onClick: () {
+                        Get.toNamed(RouteConstants.INTRO);
+                      },
+                    )
+                  : CommonViewUtils.buildOnboardingButton(
+                      text: "Continue",
+                      color: ColorUtils.PrimaryColor,
+                      textColor: ColorUtils.WhiteColor,
+                      onClick: () {
+                        viewModel.pageController.nextPage(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOut,
+                        );
+                      },
+                    ),
             ),
-            40.sbH
+            16.sbH,
+            Align(
+                alignment: Alignment.center,
+                child: (viewModel.currentPageIndex.value == 2)
+                    ? CommonViewUtils.buildOnboardingButton(
+                        text: "Already have an account? ",
+                        text2: "Log in",
+                        text2Color: ColorUtils.PrimaryColor,
+                        color: Colors.transparent,
+                        textColor: ColorUtils.Grey900,
+                        onClick: () {
+                          Get.toNamed(RouteConstants.SIGNIN);
+                        },
+                      )
+                    : CommonViewUtils.buildOnboardingButton(
+                        text: "Skip",
+                        color: Colors.transparent,
+                        textColor: ColorUtils.PrimaryColor,
+                        onClick: () {
+                          Get.toNamed(RouteConstants.INTRO);
+                        },
+                      )),
+            80.sbH
           ]),
         ),
       ),
@@ -50,19 +89,28 @@ class Onboarding extends StatelessWidget {
   }
 
   Widget _buildScrollProgressIndicator(OnboardingViewModel viewModel) {
-    return Container(
-      width: Get.width,
-      height: 5,
-      decoration: BoxDecoration(color: ColorUtils.PrimaryLightColor, borderRadius: 100.rnd),
-      child: ClipRRect(
-        borderRadius: 100.rnd,
-        child: Divider(
-          height: 5,
-          thickness: 5,
-          color: ColorUtils.PrimaryColor,
-          endIndent: Get.width * viewModel.getProgressIndent(viewModel.currentPageIndex.value),
-        ),
-      ),
+    final totalPages = DataUtils.onboardingList.length;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: List.generate(totalPages, (index) {
+        final isActive = index == viewModel.currentPageIndex.value;
+
+        return Container(
+          // margin: index == 1
+          //     ? EdgeInsets.symmetric(horizontal: 8.w)
+          //     : index == 0
+          //         ? EdgeInsets.only(right: 8.w)
+          //         : EdgeInsets.only(left: 8.w),
+          width: 106.w,
+          height: 4.h,
+          decoration: BoxDecoration(
+            color:
+                isActive ? ColorUtils.PrimaryColor : ColorUtils.PrimaryLightColor,
+            borderRadius: 8.rnd,
+          ),
+        );
+      }),
     );
   }
 }

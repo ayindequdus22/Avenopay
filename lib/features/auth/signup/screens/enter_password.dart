@@ -184,6 +184,7 @@ class _EnterPasswordScreenState extends State<EnterPasswordScreen> {
                   color: ColorUtils.Grey900,
                 ),
               ),
+              4.sbH,
               RichText(
                 text: TextSpan(
                   text:

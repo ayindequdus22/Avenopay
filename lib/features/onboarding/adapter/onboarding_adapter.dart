@@ -14,10 +14,11 @@ class OnboardingAdapter extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(onboardingModel.title, style: TextStyle(fontWeight: FontWeightUtils.Bold, fontSize: 18.sp)),
-        Text(onboardingModel.description, style: TextStyle(fontSize: 15.sp, color: ColorUtils().InActiveColor)),
-        100.sbH,
-        Image.asset(onboardingModel.image, width: 250, height: 300),
+        Text(onboardingModel.title, style: TextStyle(fontWeight: FontWeightUtils.Regular, fontSize: 28.sp, color: ColorUtils.Grey900)),
+        Text(onboardingModel.description, style: TextStyle(fontSize: 16.sp, color: ColorUtils.Grey500)),
+        80.sbH,
+        Image.asset(onboardingModel.image, width: 240.w, height: 238.h),
+        80.sbH,
       ],
     );
   }

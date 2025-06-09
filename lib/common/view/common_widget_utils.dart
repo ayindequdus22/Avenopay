@@ -18,7 +18,80 @@ import '../model/tab_model.dart';
 import 'common_view_utils.dart';
 
 class CommonWidgetUtils<T extends BaseViewModel> {
-  Widget buildEmailTextField(BuildContext context, T viewModel, String? title, String? subtitle, String hint, TextEditingController emailController, bool enabled) {
+  Widget buildCreateAccountTextField(
+    BuildContext context,
+    dynamic viewModel, // Replace T with actual type if needed
+    String title,
+    String? requiredText,
+    bool isRequired,
+    String hint,
+    TextEditingController fieldController,
+    TextInputType textInputType,
+    List<TextInputFormatter>? inputFormatters,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w400,
+                color: ColorUtils.Grey900,
+              ),
+            ),
+            if (isRequired && requiredText != null) ...[
+              Text(
+                requiredText,
+                style: TextStyle(
+                  color: ColorUtils().TextFieldErrorColor,
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ]
+          ],
+        ),
+        SizedBox(height: 8.h),
+        TextField(
+          controller: fieldController,
+          keyboardType: textInputType,
+          inputFormatters: inputFormatters,
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: TextStyle(color: ColorUtils.Grey400),
+            contentPadding:
+                EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: BorderSide(color: ColorUtils.Grey50),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: BorderSide(color: ColorUtils.Grey50),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: BorderSide(color: ColorUtils.Grey400, width: 1.5),
+            ),
+            filled: true,
+            fillColor: Colors.white,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget buildEmailTextField(
+      BuildContext context,
+      T viewModel,
+      String? title,
+      String? subtitle,
+      String hint,
+      TextEditingController emailController,
+      bool enabled) {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -26,12 +99,21 @@ class CommonWidgetUtils<T extends BaseViewModel> {
             TextField(
               controller: emailController,
               enabled: enabled,
-              style: TextStyle(fontSize: 16.sp, color: ColorUtils().ActiveColor, fontWeight: FontWeightUtils.LightRegular),
+              style: TextStyle(
+                  fontSize: 16.sp,
+                  color: ColorUtils().ActiveColor,
+                  fontWeight: FontWeightUtils.LightRegular),
               decoration: InputDecoration(
                 hintText: hint,
-                enabledBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)),
+                enabledBorder: OutlineInputBorder(
+                    borderRadius: 7.rnd,
+                    borderSide:
+                        BorderSide(color: ColorUtils().TextFieldBorderColor)),
                 floatingLabelBehavior: FloatingLabelBehavior.never,
-                focusedBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)),
+                focusedBorder: OutlineInputBorder(
+                    borderRadius: 7.rnd,
+                    borderSide:
+                        BorderSide(color: ColorUtils().TextFieldBorderColor)),
                 fillColor: ColorUtils().TextFieldBackgroundColor,
               ),
               keyboardType: TextInputType.emailAddress,
@@ -46,7 +128,14 @@ class CommonWidgetUtils<T extends BaseViewModel> {
         ));
   }
 
-  Widget buildPasswordTextField(BuildContext context, T viewModel, String? title, String? subtitle, String hint, TextEditingController passwordController, bool enabled) {
+  Widget buildPasswordTextField(
+      BuildContext context,
+      T viewModel,
+      String? title,
+      String? subtitle,
+      String hint,
+      TextEditingController passwordController,
+      bool enabled) {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -54,22 +143,38 @@ class CommonWidgetUtils<T extends BaseViewModel> {
             TextField(
               controller: passwordController,
               enabled: enabled,
-              style: TextStyle(fontSize: 16.sp, color: ColorUtils().ActiveColor, fontWeight: FontWeightUtils.LightRegular),
+              style: TextStyle(
+                  fontSize: 16.sp,
+                  color: ColorUtils().ActiveColor,
+                  fontWeight: FontWeightUtils.LightRegular),
               obscureText: viewModel.passwordHiddenToggle.value,
               decoration: InputDecoration(
-                  suffixIconConstraints: BoxConstraints(minWidth: 23, maxHeight: 20),
+                  suffixIconConstraints:
+                      BoxConstraints(minWidth: 23, maxHeight: 20),
                   hintText: hint,
-                  enabledBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)),
-                  focusedBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)),
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide:
+                          BorderSide(color: ColorUtils().TextFieldBorderColor)),
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide:
+                          BorderSide(color: ColorUtils().TextFieldBorderColor)),
                   floatingLabelBehavior: FloatingLabelBehavior.never,
                   fillColor: ColorUtils().TextFieldBackgroundColor,
                   suffixIcon: InkWell(
                     onTap: () {
-                      viewModel.setPasswordHiddenToggle(!viewModel.passwordHiddenToggle.value);
+                      viewModel.setPasswordHiddenToggle(
+                          !viewModel.passwordHiddenToggle.value);
                     },
                     child: Padding(
                       padding: EdgeInsets.only(right: 16),
-                      child: Icon((viewModel.passwordHiddenToggle.value) ? Iconsax.eye_outline : Iconsax.eye_slash_outline, size: 30.dm, color: ColorUtils().ActiveColor),
+                      child: Icon(
+                          (viewModel.passwordHiddenToggle.value)
+                              ? Iconsax.eye_outline
+                              : Iconsax.eye_slash_outline,
+                          size: 30.dm,
+                          color: ColorUtils().ActiveColor),
                     ),
                   )),
               keyboardType: TextInputType.visiblePassword,
@@ -79,16 +184,34 @@ class CommonWidgetUtils<T extends BaseViewModel> {
                 }
               },
             ),
-            CommonViewUtils.buildTextFieldErrorHint(viewModel.passwordValidation)
+            CommonViewUtils.buildTextFieldErrorHint(
+                viewModel.passwordValidation)
           ],
         ));
   }
 
-  Widget buildOTPTextField({int? fieldNumber, bool? obscure, required String title, required TextEditingController controller, MainAxisAlignment? mainAxisAlignment, required T viewModel, Color? bgColor, Color? borderColor, CrossAxisAlignment? crossAxisAlignment}) {
-    PinTheme theme = PinTheme(height: 60.h, width: 60.w, decoration: BoxDecoration(borderRadius: BorderRadius.circular(6.r), color: bgColor, border: Border.all(color: borderColor ?? ColorUtils.GrayDarkColor)));
+  Widget buildOTPTextField(
+      {int? fieldNumber,
+      bool? obscure,
+      required String title,
+      required TextEditingController controller,
+      MainAxisAlignment? mainAxisAlignment,
+      required T viewModel,
+      Color? bgColor,
+      Color? borderColor,
+      CrossAxisAlignment? crossAxisAlignment}) {
+    PinTheme theme = PinTheme(
+        height: 60.h,
+        width: 60.w,
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(6.r),
+            color: bgColor,
+            border:
+                Border.all(color: borderColor ?? ColorUtils.GrayDarkColor)));
     return Container(
       padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 13.w),
-      decoration: BoxDecoration(borderRadius: 8.rnd, color: ColorUtils().BackgroundOverlayColor),
+      decoration: BoxDecoration(
+          borderRadius: 8.rnd, color: ColorUtils().BackgroundOverlayColor),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         CommonViewUtils.buildTextFieldTitle(title, null),
         5.sbH,
@@ -97,20 +220,39 @@ class CommonWidgetUtils<T extends BaseViewModel> {
           crossAxisAlignment: crossAxisAlignment ?? CrossAxisAlignment.start,
           controller: controller,
           obscureText: obscure ?? true,
-          obscuringWidget: Text("*", textAlign: TextAlign.center, style: TextStyle(fontSize: 19.sp, color: ColorUtils.BlackColor, fontWeight: FontWeightUtils.LightBold)),
+          obscuringWidget: Text("*",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontSize: 19.sp,
+                  color: ColorUtils.BlackColor,
+                  fontWeight: FontWeightUtils.LightBold)),
           mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.center,
-          preFilledWidget: Text("-", style: TextStyle(fontSize: 173.sp, color: ColorUtils().InActiveColor)),
+          preFilledWidget: Text("-",
+              style: TextStyle(
+                  fontSize: 173.sp, color: ColorUtils().InActiveColor)),
           length: fieldNumber ?? 4,
           defaultPinTheme: theme,
           onChanged: (_) => viewModel.resetNotifyListeners(),
-          focusedPinTheme: theme.copyWith(decoration: BoxDecoration(borderRadius: BorderRadius.circular(6.r), border: Border.all(color: ColorUtils.PrimaryColor))),
+          focusedPinTheme: theme.copyWith(
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(6.r),
+                  border: Border.all(color: ColorUtils.PrimaryColor))),
         ),
-        CommonViewUtils.getTextFieldErrorHint(viewModel.genericTextFieldValidation)
+        CommonViewUtils.getTextFieldErrorHint(
+            viewModel.genericTextFieldValidation)
       ]),
     );
   }
 
-  Widget buildCurrencyTextField(BuildContext context, T viewModel, String? title, String? subtitle, String hint, TextEditingController currencyTextController, bool enabled, List<TextInputFormatter>? inputFormatters) {
+  Widget buildCurrencyTextField(
+      BuildContext context,
+      T viewModel,
+      String? title,
+      String? subtitle,
+      String hint,
+      TextEditingController currencyTextController,
+      bool enabled,
+      List<TextInputFormatter>? inputFormatters) {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -118,8 +260,22 @@ class CommonWidgetUtils<T extends BaseViewModel> {
             TextField(
               controller: currencyTextController,
               enabled: enabled,
-              style: TextStyle(fontSize: 16.sp, color: ColorUtils().ActiveColor, fontWeight: FontWeightUtils.LightRegular),
-              decoration: InputDecoration(hintText: hint, focusedBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)), floatingLabelBehavior: FloatingLabelBehavior.never, fillColor: ColorUtils().TextFieldBackgroundColor, enabledBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor))),
+              style: TextStyle(
+                  fontSize: 16.sp,
+                  color: ColorUtils().ActiveColor,
+                  fontWeight: FontWeightUtils.LightRegular),
+              decoration: InputDecoration(
+                  hintText: hint,
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide:
+                          BorderSide(color: ColorUtils().TextFieldBorderColor)),
+                  floatingLabelBehavior: FloatingLabelBehavior.never,
+                  fillColor: ColorUtils().TextFieldBackgroundColor,
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide: BorderSide(
+                          color: ColorUtils().TextFieldBorderColor))),
               inputFormatters: inputFormatters,
               keyboardType: TextInputType.number,
               onChanged: (genericText) {
@@ -128,12 +284,21 @@ class CommonWidgetUtils<T extends BaseViewModel> {
                 }
               },
             ),
-            CommonViewUtils.buildTextFieldErrorHint(viewModel.currencyValidation)
+            CommonViewUtils.buildTextFieldErrorHint(
+                viewModel.currencyValidation)
           ],
         ));
   }
 
-  Widget buildPhoneNumberTextField(BuildContext context, T viewModel, String? title, String? subtitle, String hint, TextEditingController genericController, bool enabled, List<TextInputFormatter>? inputFormatters) {
+  Widget buildPhoneNumberTextField(
+      BuildContext context,
+      T viewModel,
+      String? title,
+      String? subtitle,
+      String hint,
+      TextEditingController genericController,
+      bool enabled,
+      List<TextInputFormatter>? inputFormatters) {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -141,26 +306,41 @@ class CommonWidgetUtils<T extends BaseViewModel> {
             TextField(
               controller: genericController,
               enabled: enabled,
-              style: TextStyle(fontSize: 16.sp, color: ColorUtils().ActiveColor, fontWeight: FontWeightUtils.LightRegular),
+              style: TextStyle(
+                  fontSize: 16.sp,
+                  color: ColorUtils().ActiveColor,
+                  fontWeight: FontWeightUtils.LightRegular),
               decoration: InputDecoration(
                   hintText: hint,
                   prefixIcon: Container(
                     padding: EdgeInsets.only(left: 15, right: 15),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Text('+234', style: TextStyle(fontSize: 14.sp, color: ColorUtils().InActiveColor)),
-                      12.sbW,
-                      SizedBox(
-                        height: 15,
-                        child: VerticalDivider(width: 2, color: ColorUtils().InActiveColor),
-                      )
-                    ]),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        SizedBox(
+                          height: 15,
+                          child: VerticalDivider(
+                              width: 2, color: ColorUtils().InActiveColor),
+                        ),
+                        12.sbW,
+                        Text('+234',
+                            style: TextStyle(
+                                fontSize: 14.sp,
+                                color: ColorUtils().InActiveColor)),
+                      ],
+                    ),
                   ),
-                  focusedBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)),
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide:
+                          BorderSide(color: ColorUtils().TextFieldBorderColor)),
                   floatingLabelBehavior: FloatingLabelBehavior.never,
                   fillColor: ColorUtils().TextFieldBackgroundColor,
                   enabledBorder: OutlineInputBorder(
                     borderRadius: 7.rnd,
-                    borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor),
+                    borderSide:
+                        BorderSide(color: ColorUtils().TextFieldBorderColor),
                   )),
               inputFormatters: inputFormatters,
               keyboardType: TextInputType.number,
@@ -170,12 +350,22 @@ class CommonWidgetUtils<T extends BaseViewModel> {
                 }
               },
             ),
-            CommonViewUtils.buildTextFieldErrorHint(viewModel.phoneNumberValidation)
+            CommonViewUtils.buildTextFieldErrorHint(
+                viewModel.phoneNumberValidation)
           ],
         ));
   }
 
-  Widget buildFullNameTextField(BuildContext context, T viewModel, String? firstTitle, String? lastTitle, String? firstSubtitle, String? lastSubtitle, String firstHint, String lastHint, {double? spacing}) {
+  Widget buildFullNameTextField(
+      BuildContext context,
+      T viewModel,
+      String? firstTitle,
+      String? lastTitle,
+      String? firstSubtitle,
+      String? lastSubtitle,
+      String firstHint,
+      String lastHint,
+      {double? spacing}) {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -183,8 +373,22 @@ class CommonWidgetUtils<T extends BaseViewModel> {
             TextField(
               controller: viewModel.firstnameController,
               enabled: true,
-              style: TextStyle(fontSize: 16.sp, color: ColorUtils().ActiveColor, fontWeight: FontWeightUtils.LightRegular),
-              decoration: InputDecoration(hintText: firstHint, focusedBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)), floatingLabelBehavior: FloatingLabelBehavior.never, fillColor: ColorUtils().TextFieldBackgroundColor, enabledBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor))),
+              style: TextStyle(
+                  fontSize: 16.sp,
+                  color: ColorUtils().ActiveColor,
+                  fontWeight: FontWeightUtils.LightRegular),
+              decoration: InputDecoration(
+                  hintText: firstHint,
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide:
+                          BorderSide(color: ColorUtils().TextFieldBorderColor)),
+                  floatingLabelBehavior: FloatingLabelBehavior.never,
+                  fillColor: ColorUtils().TextFieldBackgroundColor,
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide: BorderSide(
+                          color: ColorUtils().TextFieldBorderColor))),
               keyboardType: TextInputType.text,
               onChanged: (genericText) {
                 if (viewModel.firstNameValidation.isNotEmpty) {
@@ -192,14 +396,29 @@ class CommonWidgetUtils<T extends BaseViewModel> {
                 }
               },
             ),
-            CommonViewUtils.buildTextFieldErrorHint(viewModel.firstNameValidation),
+            CommonViewUtils.buildTextFieldErrorHint(
+                viewModel.firstNameValidation),
             (spacing == null) ? 25.sbH : SizedBox(height: spacing),
             CommonViewUtils.buildTextFieldTitle(lastTitle, lastSubtitle),
             TextField(
               controller: viewModel.lastnameController,
               enabled: true,
-              style: TextStyle(fontSize: 16.sp, color: ColorUtils().ActiveColor, fontWeight: FontWeightUtils.LightRegular),
-              decoration: InputDecoration(hintText: lastHint, focusedBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)), floatingLabelBehavior: FloatingLabelBehavior.never, fillColor: ColorUtils().TextFieldBackgroundColor, enabledBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor))),
+              style: TextStyle(
+                  fontSize: 16.sp,
+                  color: ColorUtils().ActiveColor,
+                  fontWeight: FontWeightUtils.LightRegular),
+              decoration: InputDecoration(
+                  hintText: lastHint,
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide:
+                          BorderSide(color: ColorUtils().TextFieldBorderColor)),
+                  floatingLabelBehavior: FloatingLabelBehavior.never,
+                  fillColor: ColorUtils().TextFieldBackgroundColor,
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide: BorderSide(
+                          color: ColorUtils().TextFieldBorderColor))),
               keyboardType: TextInputType.text,
               onChanged: (genericText) {
                 if (viewModel.lastNameValidation.isNotEmpty) {
@@ -207,12 +426,24 @@ class CommonWidgetUtils<T extends BaseViewModel> {
                 }
               },
             ),
-            CommonViewUtils.buildTextFieldErrorHint(viewModel.lastNameValidation),
+            CommonViewUtils.buildTextFieldErrorHint(
+                viewModel.lastNameValidation),
           ],
         ));
   }
 
-  Widget buildGenericTextField(BuildContext context, T viewModel, String? title, String? subtitle, String hint, TextEditingController genericController, bool enabled, TextInputType textInputType, List<TextInputFormatter>? inputFormatters, { Widget? prefixIcon, Widget? suffixIcon}) {
+  Widget buildGenericTextField(
+      BuildContext context,
+      T viewModel,
+      String? title,
+      String? subtitle,
+      String hint,
+      TextEditingController genericController,
+      bool enabled,
+      TextInputType textInputType,
+      List<TextInputFormatter>? inputFormatters,
+      {Widget? prefixIcon,
+      Widget? suffixIcon}) {
     return Obx(() => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -221,8 +452,24 @@ class CommonWidgetUtils<T extends BaseViewModel> {
               controller: genericController,
               enabled: enabled,
               maxLines: (textInputType == TextInputType.multiline) ? null : 1,
-              style: TextStyle(fontSize: 16.sp, color: ColorUtils().ActiveColor, fontWeight: FontWeightUtils.LightRegular),
-              decoration: InputDecoration(hintText: hint, prefixIcon: prefixIcon, suffixIcon: suffixIcon, focusedBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor)), floatingLabelBehavior: FloatingLabelBehavior.never, fillColor: ColorUtils().TextFieldBackgroundColor, enabledBorder: OutlineInputBorder(borderRadius: 7.rnd, borderSide: BorderSide(color: ColorUtils().TextFieldBorderColor))),
+              style: TextStyle(
+                  fontSize: 16.sp,
+                  color: ColorUtils().ActiveColor,
+                  fontWeight: FontWeightUtils.LightRegular),
+              decoration: InputDecoration(
+                  hintText: hint,
+                  prefixIcon: prefixIcon,
+                  suffixIcon: suffixIcon,
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide:
+                          BorderSide(color: ColorUtils().TextFieldBorderColor)),
+                  floatingLabelBehavior: FloatingLabelBehavior.never,
+                  fillColor: ColorUtils().TextFieldBackgroundColor,
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: 7.rnd,
+                      borderSide: BorderSide(
+                          color: ColorUtils().TextFieldBorderColor))),
               inputFormatters: inputFormatters,
               keyboardType: textInputType,
               onChanged: (genericText) {
@@ -231,16 +478,26 @@ class CommonWidgetUtils<T extends BaseViewModel> {
                 }
               },
             ),
-            CommonViewUtils.buildTextFieldErrorHint(viewModel.genericTextFieldValidation)
+            CommonViewUtils.buildTextFieldErrorHint(
+                viewModel.genericTextFieldValidation)
           ],
         ));
   }
 
-  Widget buildCustomBottomSheetPicker(BuildContext context, T viewModel, String hint, bool isBigBottomSheet, bool showFullBottomSheet, String? title, Widget view) {
+  Widget buildCustomBottomSheetPicker(
+      BuildContext context,
+      T viewModel,
+      String hint,
+      bool isBigBottomSheet,
+      bool showFullBottomSheet,
+      String? title,
+      Widget view) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        (title != null) ? CommonViewUtils.buildTextFieldTitle(title, null) : 0.sbH,
+        (title != null)
+            ? CommonViewUtils.buildTextFieldTitle(title, null)
+            : 0.sbH,
         InkWell(
           onTap: () {
             viewModel.resetNotifyListeners();
@@ -251,28 +508,60 @@ class CommonWidgetUtils<T extends BaseViewModel> {
             );
           },
           child: Container(
-            decoration: BoxDecoration(color: ColorUtils().TextFieldBackgroundColor, borderRadius: BorderRadius.circular(8.r), border: Border.all(color: ColorUtils().TextFieldBorderColor, width: 1.2, style: BorderStyle.solid)),
-            padding: (isBigBottomSheet) ? EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h) : EdgeInsets.symmetric(horizontal: 6.w, vertical: 7.h),
+            decoration: BoxDecoration(
+                color: ColorUtils().TextFieldBackgroundColor,
+                borderRadius: BorderRadius.circular(8.r),
+                border: Border.all(
+                    color: ColorUtils().TextFieldBorderColor,
+                    width: 1.2,
+                    style: BorderStyle.solid)),
+            padding: (isBigBottomSheet)
+                ? EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h)
+                : EdgeInsets.symmetric(horizontal: 6.w, vertical: 7.h),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Expanded(child: Text((viewModel.bottomSheetPickerListener.value == null) ? hint : viewModel.bottomSheetPickerListener.value!.title, style: TextStyle(fontSize: (isBigBottomSheet) ? 16.sp : 14.sp, color: (viewModel.bottomSheetPickerListener.value == null) ? ColorUtils().InActiveColor : ColorUtils().ActiveColor, fontWeight: FontWeightUtils.LightRegular), overflow: TextOverflow.ellipsis)),
+                Expanded(
+                    child: Text(
+                        (viewModel.bottomSheetPickerListener.value == null)
+                            ? hint
+                            : viewModel.bottomSheetPickerListener.value!.title,
+                        style: TextStyle(
+                            fontSize: (isBigBottomSheet) ? 16.sp : 14.sp,
+                            color: (viewModel.bottomSheetPickerListener.value ==
+                                    null)
+                                ? ColorUtils().InActiveColor
+                                : ColorUtils().ActiveColor,
+                            fontWeight: FontWeightUtils.LightRegular),
+                        overflow: TextOverflow.ellipsis)),
                 SizedBox(width: (isBigBottomSheet) ? 3.w : 1.w),
-                Icon(Icons.keyboard_arrow_down_rounded, color: ColorUtils.PrimaryColor)
+                Icon(Icons.keyboard_arrow_down_rounded,
+                    color: ColorUtils.PrimaryColor)
               ],
             ),
           ),
         ),
-        CommonViewUtils.getTextFieldErrorHint(viewModel.bottomSheetPickerValidation)
+        CommonViewUtils.getTextFieldErrorHint(
+            viewModel.bottomSheetPickerValidation)
       ],
     );
   }
 
-  Widget buildBottomSheetPicker(BuildContext context, T viewModel, String hint, bool isBigBottomSheet, List<BottomSheetPickerModel> bottomSheetPickerDataList, bool showFullBottomSheet, Function(BottomSheetPickerModel) selectedBottomSheetPicker, {String? title}) {
+  Widget buildBottomSheetPicker(
+      BuildContext context,
+      T viewModel,
+      String hint,
+      bool isBigBottomSheet,
+      List<BottomSheetPickerModel> bottomSheetPickerDataList,
+      bool showFullBottomSheet,
+      Function(BottomSheetPickerModel) selectedBottomSheetPicker,
+      {String? title}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        (title != null) ? CommonViewUtils.buildTextFieldTitle(title, null) : 0.sbH,
+        (title != null)
+            ? CommonViewUtils.buildTextFieldTitle(title, null)
+            : 0.sbH,
         InkWell(
           onTap: () {
             BottomSheetViewUtils.showCustomBottomSheetPicker(
@@ -280,7 +569,8 @@ class CommonWidgetUtils<T extends BaseViewModel> {
                 title: hint,
                 bottomSheetPickerDataList: bottomSheetPickerDataList,
                 showFullBottomSheet: showFullBottomSheet,
-                selectedBottomSheetPicker: viewModel.bottomSheetPickerListener.value,
+                selectedBottomSheetPicker:
+                    viewModel.bottomSheetPickerListener.value,
                 onItemClickListener: (bottomSheetPickerModel) {
                   selectedBottomSheetPicker(bottomSheetPickerModel);
                   viewModel.setBottomSheetPicker(bottomSheetPickerModel);
@@ -290,24 +580,48 @@ class CommonWidgetUtils<T extends BaseViewModel> {
                 });
           },
           child: Container(
-            decoration: BoxDecoration(color: ColorUtils().TextFieldBackgroundColor, borderRadius: BorderRadius.circular(8.r), border: Border.all(color: ColorUtils().TextFieldBorderColor, width: 1.2, style: BorderStyle.solid)),
-            padding: (isBigBottomSheet) ? EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h) : EdgeInsets.symmetric(horizontal: 6.w, vertical: 7.h),
+            decoration: BoxDecoration(
+                color: ColorUtils().TextFieldBackgroundColor,
+                borderRadius: BorderRadius.circular(8.r),
+                border: Border.all(
+                    color: ColorUtils().TextFieldBorderColor,
+                    width: 1.2,
+                    style: BorderStyle.solid)),
+            padding: (isBigBottomSheet)
+                ? EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h)
+                : EdgeInsets.symmetric(horizontal: 6.w, vertical: 7.h),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Expanded(child: Text((viewModel.bottomSheetPickerListener.value == null) ? hint : viewModel.bottomSheetPickerListener.value!.title, style: TextStyle(fontSize: (isBigBottomSheet) ? 16.sp : 14.sp, color: (viewModel.bottomSheetPickerListener.value == null) ? ColorUtils().InActiveColor : ColorUtils().ActiveColor, fontWeight: FontWeightUtils.LightRegular), overflow: TextOverflow.ellipsis)),
+                Expanded(
+                    child: Text(
+                        (viewModel.bottomSheetPickerListener.value == null)
+                            ? hint
+                            : viewModel.bottomSheetPickerListener.value!.title,
+                        style: TextStyle(
+                            fontSize: (isBigBottomSheet) ? 16.sp : 14.sp,
+                            color: (viewModel.bottomSheetPickerListener.value ==
+                                    null)
+                                ? ColorUtils().InActiveColor
+                                : ColorUtils().ActiveColor,
+                            fontWeight: FontWeightUtils.LightRegular),
+                        overflow: TextOverflow.ellipsis)),
                 SizedBox(width: (isBigBottomSheet) ? 3.w : 1.w),
-                Icon(Icons.keyboard_arrow_down_rounded, color: ColorUtils.PrimaryColor)
+                Icon(Icons.keyboard_arrow_down_rounded,
+                    color: ColorUtils.PrimaryColor)
               ],
             ),
           ),
         ),
-        CommonViewUtils.getTextFieldErrorHint(viewModel.bottomSheetPickerValidation)
+        CommonViewUtils.getTextFieldErrorHint(
+            viewModel.bottomSheetPickerValidation)
       ],
     );
   }
 
-  static Widget buildCustomSwitch(BuildContext context, bool toggle, Function(bool value) onToggle) => FlutterSwitch(
+  static Widget buildCustomSwitch(
+          BuildContext context, bool toggle, Function(bool value) onToggle) =>
+      FlutterSwitch(
         value: toggle,
         onToggle: (value) => onToggle(value),
         activeColor: ColorUtils.PrimaryColor,
@@ -317,7 +631,12 @@ class CommonWidgetUtils<T extends BaseViewModel> {
         width: 45.w,
       );
 
-  Widget buildCustomTab(BuildContext context, T viewModel, TabController? tabController, List<TabModel> tabDataList, List<Widget> tabViewDataList) {
+  Widget buildCustomTab(
+      BuildContext context,
+      T viewModel,
+      TabController? tabController,
+      List<TabModel> tabDataList,
+      List<Widget> tabViewDataList) {
     return (tabController != null)
         ? Column(
             children: [
@@ -330,18 +649,24 @@ class CommonWidgetUtils<T extends BaseViewModel> {
                   labelColor: ColorUtils().ActiveColor,
                   unselectedLabelColor: ColorUtils().InActiveColor,
                   labelStyle: TextStyle(fontWeight: FontWeightUtils.Regular),
-                  unselectedLabelStyle: TextStyle(fontWeight: FontWeightUtils.LightRegular),
+                  unselectedLabelStyle:
+                      TextStyle(fontWeight: FontWeightUtils.LightRegular),
                   labelPadding: EdgeInsets.symmetric(horizontal: 0.w),
                   tabs: tabDataList.asMap().entries.map((entries) {
                     return Padding(
                       padding: EdgeInsets.only(bottom: 14.h),
-                      child: Text(entries.value.title, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.sp), textAlign: TextAlign.center),
+                      child: Text(entries.value.title,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 13.sp),
+                          textAlign: TextAlign.center),
                     );
                   }).toList()),
-              Divider(color: ColorUtils.GraySlightColor, thickness: 1.h, height: 0),
+              Divider(
+                  color: ColorUtils.GraySlightColor, thickness: 1.h, height: 0),
               25.sbH,
               Expanded(
-                child: TabBarView(controller: tabController, children: tabViewDataList),
+                child: TabBarView(
+                    controller: tabController, children: tabViewDataList),
               )
             ],
           )
@@ -387,7 +712,8 @@ class CommonWidgetUtils<T extends BaseViewModel> {
   //   );
   // }
 
-  Widget buildSearchTextField(BuildContext context, T viewModel, String hint, TextEditingController searchController, Function() onClick) {
+  Widget buildSearchTextField(BuildContext context, T viewModel, String hint,
+      TextEditingController searchController, Function() onClick) {
     return TextField(
       controller: searchController,
       style: TextStyle(
@@ -400,10 +726,20 @@ class CommonWidgetUtils<T extends BaseViewModel> {
         contentPadding: EdgeInsets.only(left: 20.w, right: 12.w),
         hintText: hint,
         constraints: BoxConstraints(maxHeight: 45),
-        hintStyle: TextStyle(fontSize: 16.sp, fontWeight: FontWeightUtils.LightRegular, color: ColorUtils().InActiveColor),
+        hintStyle: TextStyle(
+            fontSize: 16.sp,
+            fontWeight: FontWeightUtils.LightRegular,
+            color: ColorUtils().InActiveColor),
         floatingLabelBehavior: FloatingLabelBehavior.auto,
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8.r), borderSide: BorderSide(color: Colors.transparent), gapPadding: 0),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8.r), borderSide: new BorderSide(color: ColorUtils.PrimaryColor, width: 1.3), gapPadding: 0),
+        enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8.r),
+            borderSide: BorderSide(color: Colors.transparent),
+            gapPadding: 0),
+        focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8.r),
+            borderSide:
+                new BorderSide(color: ColorUtils.PrimaryColor, width: 1.3),
+            gapPadding: 0),
         fillColor: ColorUtils().TextFieldBackgroundColor,
       ),
       keyboardType: TextInputType.text,
@@ -443,7 +779,12 @@ class CommonWidgetUtils<T extends BaseViewModel> {
   //   );
   // }
 
-  Widget buildCustomTab$(BuildContext context, T viewModel, List<TabModel> tabDataList, Function(TabModel)? callback, List<Widget> tabViewDataList) {
+  Widget buildCustomTab$(
+      BuildContext context,
+      T viewModel,
+      List<TabModel> tabDataList,
+      Function(TabModel)? callback,
+      List<Widget> tabViewDataList) {
     return Column(
       children: [
         Container(
@@ -458,7 +799,8 @@ class CommonWidgetUtils<T extends BaseViewModel> {
                         return TabAdapter(
                             index: index,
                             length: tabDataList.length,
-                            selectedTabIndex: viewModel.customTabIndexListener.value,
+                            selectedTabIndex:
+                                viewModel.customTabIndexListener.value,
                             tabModel: tabDataList.elementAt(index),
                             onItemClickListener: (tabModel) {
                               viewModel.setCustomTabIndex(index);

@@ -3,14 +3,14 @@ import 'package:get/get.dart';
 
 class ColorUtils {
   static const SplashColor = Color(0xFF11002C);
-  static const PrimaryColor = Color(0xFF6a0066);
+  static const PrimaryColor = Color(0xFF6a0065);
   static const PrimaryLightColor = Color(0xFFf0e6f0);
   static const SecondaryColor = Color(0xFF080808);
   static const LoadingOverlayColor = Color(0xFFEAEAEA);
   Color AppBarBackgroundColor =
       (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF010E0E);
   Color BackgroundColor =
-      (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF323232);
+      (!Get.isDarkMode) ? Color(0xFFFCFBFC) : Color(0xFF323232);
   Color BackgroundOverlayColor =
       (!Get.isDarkMode) ? Color(0xFFFFFFFF) : Color(0xFF000000);
 
@@ -55,13 +55,22 @@ class ColorUtils {
   static const YellowColor = Color(0xFFF8C256);
   static const FocusedTextFieldBorder = Color(0xFF161616);
 
+  static const Blue50 = Color(0xFFE6F0FF);
+  static const Red50 = Color(0xFFFBECEC);
+  static const Red500 = Color(0xFFD73D3D);
+  static const Green50 = Color(0xFFEDFAF2);
+  static const Green700 = Color(0xFF379459);
+  static const Green900 = Color(0xFF215835);
   static const Grey50 = Color(0xFFEEEEEE);
+  static const Grey300 = Color(0xFF8A8A8A);
   static const Grey400 = Color(0xFF747474);
   static const Grey500 = Color(0xFF515151);
   static const Grey900 = Color(0xFF222222);
   static const Purple50 = Color(0xFFF9F2FF);
+  static const Purple400 = Color(0xFF883384);
   static const Purple700 = Color(0xFF8D59B5);
-
+  static const Purple900 = Color(0xFF2D002A);
+  static const Orange900 = Color(0xFF6B4000);
 
   //Custom Flushbar Colors
   static const FlushbarSuccessColor = Color(0xff2D6A4F);

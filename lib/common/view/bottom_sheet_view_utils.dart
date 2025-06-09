@@ -16,7 +16,7 @@ import 'common_view_utils.dart';
 import 'common_widget_utils.dart';
 
 class BottomSheetViewUtils {
-  static Future<void> CustomModalBottomSheet<T extends BaseViewModel>({required BuildContext context, required bool showFullBottomSheet, bool? isDismissible, required Widget child}) {
+  static Future<void> CustomModalBottomSheet<T extends BaseViewModel>({required BuildContext context, required bool showFullBottomSheet, bool? isDismissible, bool enabledDrag = true, required Widget child}) {
     CommonUtils.closeKeyboard(context);
     return Get.bottomSheet(
         Stack(
@@ -59,6 +59,7 @@ class BottomSheetViewUtils {
           ],
         ),
         useRootNavigator: true,
+        enableDrag: enabledDrag,
         isDismissible: true,
         isScrollControlled: true,
         ignoreSafeArea: false,

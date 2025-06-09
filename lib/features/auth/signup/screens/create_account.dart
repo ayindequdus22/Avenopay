@@ -81,7 +81,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     "Email address",
                     "*",
                     true,
-                    "Email address",
+                    "example@yahoo.com",
                     viewModel.emailController,
                     TextInputType.emailAddress,
                     null,

@@ -16,7 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     Future.delayed(const Duration(milliseconds: 2000), () {
-      Get.toNamed(RouteConstants.ONBOARDING);
+      Get.toNamed(RouteConstants.DASHBOARD);
     });
   }
 

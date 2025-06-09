@@ -35,6 +35,10 @@ class Signup extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     20.sbH,
+                    // Row(
+                    //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //   crossAxisAlignment: CrossAxisAlignment.center,
+                    //   children: [
                     Text(
                       'NEW USERS',
                       style: TextStyle(
@@ -43,6 +47,12 @@ class Signup extends StatelessWidget {
                         fontWeight: FontWeightUtils.LightRegular,
                       ),
                     ),
+                    // InkWell(
+                    //   onTap: () => Get.back(),
+                    //   child: Icon(Icons.close_rounded, size: 25.dm),
+                    // ),
+                    //   ],
+                    // ),
                     8.sbH,
                     Expanded(
                       child: Visibility(
@@ -115,6 +125,31 @@ class Signup extends StatelessWidget {
       BuildContext context, SignupViewModel viewModel) {
     return Column(
       children: [
+        // CommonWidgetUtils<SignupViewModel>().buildGenericTextField(
+        //     context,
+        //     viewModel,
+        //     null,
+        //     null,
+        //     viewModel.selectedDetailEntryTypeListener.value.hint,
+        //     viewModel.userDetailsController,
+        //     true,
+        //     (viewModel.selectedDetailEntryTypeListener.value.value == "phone")
+        //         ? TextInputType.phone
+        //         : TextInputType.emailAddress,
+        //     null,
+        //     prefixIcon: Icon(
+        //         viewModel.selectedDetailEntryTypeListener.value.icon,
+        //         size: 20.dm),
+        //     suffixIcon: InkWell(
+        //       onTap: () {
+        //         BottomSheetViewUtils.CustomModalBottomSheet(
+        //             context: context,
+        //             showFullBottomSheet: true,
+        //             child: _buildUserDetailEntryBottomSheetView(
+        //                 context, viewModel));
+        //       },
+        //       child: Icon(Icons.arrow_drop_down, size: 25.dm),
+        //     )),
         CommonWidgetUtils().buildCreateAccountTextField(
             context,
             viewModel,
@@ -155,6 +190,17 @@ class Signup extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Row(
+        //   crossAxisAlignment: CrossAxisAlignment.start,
+        //   children: [
+        //     Checkbox(
+        //         value: viewModel.termsListener.value,
+        //         side: BorderSide(color: ColorUtils.GrayDarkColor),
+        //         activeColor: ColorUtils.PrimaryColor,
+        //         onChanged: (value) => viewModel.termsListener.value = value!),
+        //     7.sbW,
+        // Expanded(
+        //   child:
         RichText(
             text: TextSpan(
                 text: 'By continuing, you agree to Avenotrust\'s "',
@@ -245,4 +291,55 @@ class Signup extends StatelessWidget {
       ),
     );
   }
+
+  // Widget _buildUserDetailEntryBottomSheetView(
+  //     BuildContext context, SignupViewModel viewModel) {
+  //   return Padding(
+  //     padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 18.w),
+  //     child: Column(
+  //       crossAxisAlignment: CrossAxisAlignment.stretch,
+  //       children: [
+  //         Text("Select verification method",
+  //             textAlign: TextAlign.center,
+  //             style: TextStyle(
+  //                 fontSize: 22.sp, fontWeight: FontWeightUtils.LightBold)),
+  //         25.sbH,
+  //         Column(
+  //           crossAxisAlignment: CrossAxisAlignment.stretch,
+  //           children: DataUtils.userDetailEntryTypeList.map((entryModel) {
+  //             return InkWell(
+  //               onTap: () {
+  //                 viewModel.selectedDetailEntryTypeListener.value = entryModel;
+  //                 Get.back();
+  //               },
+  //               child: Container(
+  //                 decoration: BoxDecoration(
+  //                     color: (viewModel.selectedDetailEntryTypeListener.value ==
+  //                             entryModel)
+  //                         ? ColorUtils.GraySlightColor
+  //                         : Colors.transparent,
+  //                     borderRadius: 10.rnd),
+  //                 padding:
+  //                     EdgeInsets.symmetric(vertical: 13.h, horizontal: 18.w),
+  //                 margin: EdgeInsets.only(bottom: 14.h),
+  //                 child: Row(
+  //                   children: [
+  //                     Icon(entryModel.icon,
+  //                         size: 23.dm, color: ColorUtils().InActiveColor),
+  //                     15.sbW,
+  //                     Text(
+  //                       entryModel.hint,
+  //                       style: TextStyle(
+  //                           fontSize: 18.sp, color: ColorUtils().InActiveColor),
+  //                     )
+  //                   ],
+  //                 ),
+  //               ),
+  //             );
+  //           }).toList(),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 }
