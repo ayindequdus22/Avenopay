@@ -44,27 +44,29 @@ class ServicesScreen extends StatelessWidget {
       backgroundColor: ColorUtils().BackgroundColor,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(48.h),
-        child: Container(
-          color: ColorUtils.WhiteColor,
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Icon(
-                Icons.chevron_left_rounded,
-                size: 24.sp,
-                color: ColorUtils.PrimaryColor,
-              ),
-              8.sbW,
-              Text(
-                'Services',
-                style: TextStyle(
-                  fontSize: 24.sp,
-                  fontWeight: FontWeightUtils.Bold,
-                  color: ColorUtils.Grey900,
+        child: SafeArea(
+          child: Container(
+            color: ColorUtils.WhiteColor,
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.chevron_left_rounded,
+                  size: 24.sp,
+                  color: ColorUtils.PrimaryColor,
                 ),
-              ),
-            ],
+                8.sbW,
+                Text(
+                  'Services',
+                  style: TextStyle(
+                    fontSize: 24.sp,
+                    fontWeight: FontWeightUtils.Bold,
+                    color: ColorUtils.Grey900,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

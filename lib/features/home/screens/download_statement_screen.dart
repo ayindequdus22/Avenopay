@@ -1,4 +1,3 @@
-// lib/features/home/screens/download_statement_screen.dart
 import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/controller/home_controller.dart';
 import 'package:avenopay/features/home/screens/transaction_history_screen.dart';
@@ -63,42 +62,44 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(48.h),
-        child: Container(
-          color: ColorUtils.WhiteColor,
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  InkWell(
-                    onTap: () => Get.back(),
-                    child: Icon(
-                      Icons.keyboard_arrow_left_rounded,
-                      size: 24.sp,
-                      color: ColorUtils.PrimaryColor,
+        child: SafeArea(
+          child: Container(
+            color: ColorUtils.WhiteColor,
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    InkWell(
+                      onTap: () => Get.back(),
+                      child: Icon(
+                        Icons.keyboard_arrow_left_rounded,
+                        size: 24.sp,
+                        color: ColorUtils.PrimaryColor,
+                      ),
                     ),
-                  ),
-                  8.sbW,
-                  Text(
-                    'Download Statement',
-                    style: TextStyle(
-                      fontSize: 24.sp,
-                      fontWeight: FontWeightUtils.Bold,
-                      color: ColorUtils.Grey900,
+                    8.sbW,
+                    Text(
+                      'Download Statement',
+                      style: TextStyle(
+                        fontSize: 24.sp,
+                        fontWeight: FontWeightUtils.Bold,
+                        color: ColorUtils.Grey900,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              InkWell(
-                onTap: () => (),
-                child: Icon(
-                  Icons.more_vert,
-                  color: ColorUtils.Grey400,
-                  size: 24.sp,
+                  ],
                 ),
-              ),
-            ],
+                InkWell(
+                  onTap: () => (),
+                  child: Icon(
+                    Icons.more_vert,
+                    color: ColorUtils.Grey400,
+                    size: 24.sp,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

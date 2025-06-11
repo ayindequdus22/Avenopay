@@ -70,21 +70,23 @@ class CardsScreen extends StatelessWidget {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(48.h),
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _buildBackButton(),
-              Text(
-                'Subscriptions',
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeightUtils.LightRegular,
-                  color: ColorUtils.PrimaryColor,
+        child: SafeArea(
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _buildBackButton(),
+                Text(
+                  'Subscriptions',
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeightUtils.LightRegular,
+                    color: ColorUtils.PrimaryColor,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -41,54 +41,56 @@ class HomeScreen extends StatelessWidget {
       backgroundColor: ColorUtils().BackgroundColor,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(48.h),
-        child: Container(
-          color: ColorUtils.WhiteColor,
-          padding: EdgeInsets.symmetric(
-            horizontal: 21.5.w,
-            vertical: 8.h,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  CircleAvatar(
-                    radius: 16,
-                    backgroundImage: AssetImage('assets/profile.png'),
-                  ),
-                  8.sbW,
-                  Text(
-                    'Hi John',
-                    style: TextStyle(
-                      fontSize: 20.sp,
-                      fontWeight: FontWeightUtils.Regular,
-                      color: ColorUtils.Grey900,
+        child: SafeArea(
+          child: Container(
+            color: ColorUtils.WhiteColor,
+            padding: EdgeInsets.symmetric(
+              horizontal: 21.5.w,
+              vertical: 8.h,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 16,
+                      backgroundImage: AssetImage('assets/profile.png'),
                     ),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  Icon(
-                    Icons.headset_mic,
-                    color: ColorUtils.Grey400,
-                    size: 24.sp,
-                  ),
-                  16.sbW,
-                  Icon(
-                    Icons.qr_code_scanner_outlined,
-                    color: ColorUtils.Grey400,
-                    size: 24.sp,
-                  ),
-                  16.sbW,
-                  Icon(
-                    Icons.notifications,
-                    color: ColorUtils.Grey400,
-                    size: 24.sp,
-                  ),
-                ],
-              ),
-            ],
+                    8.sbW,
+                    Text(
+                      'Hi John',
+                      style: TextStyle(
+                        fontSize: 20.sp,
+                        fontWeight: FontWeightUtils.Regular,
+                        color: ColorUtils.Grey900,
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.headset_mic,
+                      color: ColorUtils.Grey400,
+                      size: 24.sp,
+                    ),
+                    16.sbW,
+                    Icon(
+                      Icons.qr_code_scanner_outlined,
+                      color: ColorUtils.Grey400,
+                      size: 24.sp,
+                    ),
+                    16.sbW,
+                    Icon(
+                      Icons.notifications,
+                      color: ColorUtils.Grey400,
+                      size: 24.sp,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

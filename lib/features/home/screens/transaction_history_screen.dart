@@ -152,42 +152,44 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(48.h),
-        child: Container(
-          color: ColorUtils.WhiteColor,
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  InkWell(
-                    onTap: () => Get.back(),
-                    child: Icon(
-                      Icons.keyboard_arrow_left_rounded,
-                      size: 24.sp,
-                      color: ColorUtils.PrimaryColor,
+        child: SafeArea(
+          child: Container(
+            color: ColorUtils.WhiteColor,
+            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    InkWell(
+                      onTap: () => Get.back(),
+                      child: Icon(
+                        Icons.keyboard_arrow_left_rounded,
+                        size: 24.sp,
+                        color: ColorUtils.PrimaryColor,
+                      ),
                     ),
-                  ),
-                  8.sbW,
-                  Text(
-                    'Transactions',
-                    style: TextStyle(
-                      fontSize: 24.sp,
-                      fontWeight: FontWeightUtils.Bold,
-                      color: ColorUtils.Grey900,
+                    8.sbW,
+                    Text(
+                      'Transactions',
+                      style: TextStyle(
+                        fontSize: 24.sp,
+                        fontWeight: FontWeightUtils.Bold,
+                        color: ColorUtils.Grey900,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              InkWell(
-                onTap: () => _showBottomSheet(context),
-                child: Icon(
-                  Icons.more_vert,
-                  color: ColorUtils.Grey400,
-                  size: 24.sp,
+                  ],
                 ),
-              ),
-            ],
+                InkWell(
+                  onTap: () => _showBottomSheet(context),
+                  child: Icon(
+                    Icons.more_vert,
+                    color: ColorUtils.Grey400,
+                    size: 24.sp,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -198,49 +200,50 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    FilterTab(
-                      label: 'ALL',
-                      isSelected: _selectedFilter == 'ALL',
-                      onTap: () {
-                        setState(() {
-                          _selectedFilter = 'ALL';
-                        });
-                      },
-                    ),
-                    8.sbW,
-                    FilterTab(
-                      label: 'Successful',
-                      isSelected: _selectedFilter == 'Successful',
-                      onTap: () {
-                        setState(() {
-                          _selectedFilter = 'Successful';
-                        });
-                      },
-                    ),
-                    8.sbW,
-                    FilterTab(
-                      label: 'Pending',
-                      isSelected: _selectedFilter == 'Pending',
-                      onTap: () {
-                        setState(() {
-                          _selectedFilter = 'Pending';
-                        });
-                      },
-                    ),
-                    8.sbW,
-                    FilterTab(
-                      label: 'Cancelled',
-                      isSelected: _selectedFilter == 'Cancelled',
-                      onTap: () {
-                        setState(() {
-                          _selectedFilter = 'Cancelled';
-                        });
-                      },
-                    ),
-                  ],
+                Container(
+                  child: Row(
+                    children: [
+                      FilterTab(
+                        label: 'ALL',
+                        isSelected: _selectedFilter == 'ALL',
+                        onTap: () {
+                          setState(() {
+                            _selectedFilter = 'ALL';
+                          });
+                        },
+                      ),
+                      8.sbW,
+                      FilterTab(
+                        label: 'Successful',
+                        isSelected: _selectedFilter == 'Successful',
+                        onTap: () {
+                          setState(() {
+                            _selectedFilter = 'Successful';
+                          });
+                        },
+                      ),
+                      8.sbW,
+                      FilterTab(
+                        label: 'Pending',
+                        isSelected: _selectedFilter == 'Pending',
+                        onTap: () {
+                          setState(() {
+                            _selectedFilter = 'Pending';
+                          });
+                        },
+                      ),
+                      8.sbW,
+                      FilterTab(
+                        label: 'Cancelled',
+                        isSelected: _selectedFilter == 'Cancelled',
+                        onTap: () {
+                          setState(() {
+                            _selectedFilter = 'Cancelled';
+                          });
+                        },
+                      ),
+                    ],
+                  ),
                 ),
                 24.sbH,
                 ...groupedTransactions.entries.map((entry) {
