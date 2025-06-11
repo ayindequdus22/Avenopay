@@ -1,4 +1,5 @@
 import 'package:avenopay/controller/home_controller.dart';
+import 'package:avenopay/features/home/screens/transaction_history_screen.dart';
 import 'package:avenopay/features/home/widgets/currency_bottom_sheet.dart';
 import 'package:avenopay/features/home/widgets/service_card_widget.dart';
 import 'package:avenopay/features/home/widgets/transaction_widget.dart';
@@ -28,30 +29,6 @@ class HomeScreen extends StatelessWidget {
     {'icon': Icons.fiber_pin_rounded, 'label': 'Exams PIN'},
     {'icon': Icons.sports_soccer_rounded, 'label': 'Betting'},
     {'icon': Icons.widgets_rounded, 'label': 'More'},
-  ];
-
-  final List<Map<String, dynamic>> transactions = [
-    {
-      'type': 'credit',
-      'title': 'Money from John Obi',
-      'date': 'Mar 12th 18:24',
-      'amount': '₦150,000',
-      'status': 'Successful',
-    },
-    {
-      'type': 'debit',
-      'title': 'Transfer to Ofonime E.',
-      'date': 'Mar 12th 18:24',
-      'amount': '₦150,000',
-      'status': 'Successful',
-    },
-    {
-      'type': 'credit',
-      'title': 'Money from Jane Doe',
-      'date': 'Mar 11th 14:15',
-      'amount': '₦200,000',
-      'status': 'Successful',
-    },
   ];
 
   final HomeController homeController = Get.put(HomeController());
@@ -475,8 +452,51 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 24.sbH,
-                TransactionWidget(
-                  transactions: transactions,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Transactions',
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            fontWeight: FontWeightUtils.Regular,
+                            color: ColorUtils.Grey900,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Get.to(() => TransactionHistoryScreen());
+                          },
+                          child: Row(
+                            children: [
+                              Text(
+                                'See all',
+                                style: TextStyle(
+                                  color: ColorUtils.Grey900,
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeightUtils.Regular,
+                                ),
+                              ),
+                              4.sbW,
+                              Icon(
+                                Icons.keyboard_arrow_right,
+                                color: ColorUtils.PrimaryColor,
+                                size: 24.sp,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    8.sbH,
+                    TransactionWidget(
+                      transactions:
+                          homeController.transactions.take(3).toList(),
+                    ),
+                  ],
                 ),
                 8.sbH,
               ],

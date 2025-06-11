@@ -56,9 +56,11 @@ class ColorUtils {
   static const FocusedTextFieldBorder = Color(0xFF161616);
 
   static const Blue50 = Color(0xFFE6F0FF);
+  static const Blue900 = Color(0xFF002A6B);
   static const Red50 = Color(0xFFFBECEC);
   static const Red500 = Color(0xFFD73D3D);
   static const Green50 = Color(0xFFEDFAF2);
+  static const Green500 = Color(0xFF4ED17E);
   static const Green700 = Color(0xFF379459);
   static const Green900 = Color(0xFF215835);
   static const Grey50 = Color(0xFFEEEEEE);
