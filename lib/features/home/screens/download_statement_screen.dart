@@ -1,5 +1,5 @@
 import 'package:avenopay/common/view/common_view_utils.dart';
-import 'package:avenopay/controller/home_controller.dart';
+import 'package:avenopay/controllers/home_controller.dart';
 import 'package:avenopay/features/home/screens/transaction_history_screen.dart';
 import 'package:avenopay/utils/color_utils.dart';
 import 'package:avenopay/utils/extensions.dart';

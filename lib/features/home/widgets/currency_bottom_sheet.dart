@@ -1,4 +1,4 @@
-import 'package:avenopay/controller/home_controller.dart';
+import 'package:avenopay/controllers/home_controller.dart';
 import 'package:avenopay/utils/color_utils.dart';
 import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';

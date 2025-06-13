@@ -1,4 +1,4 @@
-import 'package:avenopay/controller/home_controller.dart';
+import 'package:avenopay/controllers/home_controller.dart';
 import 'package:avenopay/features/home/screens/transaction_history_screen.dart';
 import 'package:avenopay/features/home/widgets/currency_bottom_sheet.dart';
 import 'package:avenopay/features/home/widgets/service_card_widget.dart';
