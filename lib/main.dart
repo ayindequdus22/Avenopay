@@ -112,7 +112,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       primaryColor: ColorUtils.WhiteColor,
       scaffoldBackgroundColor: ColorUtils().BackgroundColor,
       fontFamily: FontFamily.sfprodisplay,
-      cardTheme: CardTheme(elevation: 3, color: Color(0xFFFFFFFF), surfaceTintColor: Color(0xFFFFFFFF), shadowColor: Color(0x4F000000)),
+      cardTheme: CardThemeData(elevation: 3, color: Color(0xFFFFFFFF), surfaceTintColor: Color(0xFFFFFFFF), shadowColor: Color(0x4F000000)),
       inputDecorationTheme: InputDecorationTheme(
         contentPadding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: new BorderSide(color: Colors.transparent, width: 1.3), gapPadding: 0),
@@ -136,7 +136,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         scaffoldBackgroundColor: ColorUtils().BackgroundColor,
         fontFamily: FontFamily.sfprodisplay,
         splashFactory: NoSplash.splashFactory,
-        cardTheme: CardTheme(elevation: 3, color: Color(0xFF282828), surfaceTintColor: Color(0xFF282828), shadowColor: Color(0x4F000000)),
+        cardTheme: CardThemeData(elevation: 3, color: Color(0xFF282828), surfaceTintColor: Color(0xFF282828), shadowColor: Color(0x4F000000)),
         inputDecorationTheme: InputDecorationTheme(
           contentPadding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
           enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: new BorderSide(color: Colors.transparent, width: 1.3), gapPadding: 0),
