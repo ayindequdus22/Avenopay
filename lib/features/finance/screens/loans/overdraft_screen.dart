@@ -13,6 +13,90 @@ class Overdraft extends StatefulWidget {
 }
 
 class _OverdraftState extends State<Overdraft> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      showGeneralDialog(
+        context: context,
+        barrierDismissible: true,
+        barrierLabel: 'Custom',
+        transitionDuration: Duration(milliseconds: 300),
+        pageBuilder: (context, anim1, anim2) {
+          return Material(
+            type: MaterialType.transparency,
+            child: Center(
+              child: IntrinsicHeight(
+                child: Container(
+                  width: 0.9.sw,
+                  // height: 400.h,
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 30.h),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.sms_outlined,
+                        color: ColorUtils.PrimaryColor,
+                        size: 100.w,
+                      ),
+                      40.verticalSpace,
+                      Text(
+                        "Permission to Access SMS",
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      10.verticalSpace,
+                      Text(
+                        "We’ll read your bank alerts to understand your finances and set the right credit limit.",
+                        style: TextStyle(
+                          fontSize: 18.sp,
+                          color: ColorUtils().InActiveColor,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      20.verticalSpace,
+                      SizedBox(
+                        width: double.infinity,
+                        height: 50.h,
+                        child: ElevatedButton(
+                            style: ButtonStyle(
+                                backgroundColor: WidgetStatePropertyAll(
+                                    ColorUtils.PrimaryColor),
+                                shape: WidgetStatePropertyAll(
+                                    RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(20.r)))),
+                            onPressed: () {},
+                            child: Text(
+                              "Allow",
+                              style: TextStyle(
+                                  color: Colors.white, fontSize: 20.sp),
+                            )),
+                      ),
+                      10.verticalSpace,
+                      TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(
+                            "Cancel",
+                            style: TextStyle(
+                                fontSize: 20.sp,
+                                color: ColorUtils.PrimaryColor),
+                          ))
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      );
+    });
+  }
+
   bool isChecked = true;
   @override
   Widget build(BuildContext context) {
@@ -92,7 +176,7 @@ class _OverdraftState extends State<Overdraft> {
             Text(
               "Allow access to SMS alerts from your bank so we can offer a credit limit that fits your finances.",
               style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                    color: Colors.grey[700],
+                    color: ColorUtils().InActiveColor,
                   ),
               textAlign: TextAlign.center,
             ),
@@ -142,7 +226,7 @@ class _OverdraftState extends State<Overdraft> {
                           WidgetStatePropertyAll(ColorUtils.PrimaryColor),
                       shape: WidgetStatePropertyAll(RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20.r)))),
-                  onPressed: () {},
+                  onPressed: isChecked ? () {} : null,
                   child: Text(
                     "Continue",
                     style: TextStyle(color: Colors.white, fontSize: 20.sp),
