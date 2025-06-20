@@ -1,4 +1,4 @@
-// import 'package:avenopay/utils/extensions.dart';
+// import 'package:avenotrust/utils/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -108,7 +108,7 @@ class DisplayUtils {
         padding: EdgeInsets.all(10),
         decoration: BoxDecoration(
             color: ColorUtils().BackgroundOverlayColor.withOpacity(0.745),
-            borderRadius:BorderRadius.circular(5.r)),
+            borderRadius: BorderRadius.circular(5.r)),
         child: SpinKitWave(color: ColorUtils.PrimaryColor, size: 24),
       ),
       child: child,

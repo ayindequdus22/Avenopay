@@ -1,4 +1,4 @@
-# avenopay
+# avenotrust
 
 A new Flutter project.
 

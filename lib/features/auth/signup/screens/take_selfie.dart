@@ -1,11 +1,11 @@
-import 'package:avenopay/common/view/common_view_utils.dart';
-import 'package:avenopay/utils/route_constants.dart';
+import 'package:avenotrust/common/view/common_view_utils.dart';
+import 'package:avenotrust/utils/route_constants.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/font_weight_utils.dart';
+import 'package:avenotrust/utils/color_utils.dart';
+import 'package:avenotrust/utils/font_weight_utils.dart';
 
 class ProfilePhotoScreen extends StatefulWidget {
   const ProfilePhotoScreen({super.key});

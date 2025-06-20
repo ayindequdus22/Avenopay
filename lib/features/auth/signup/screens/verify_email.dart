@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'package:avenopay/common/view/common_view_utils.dart';
-import 'package:avenopay/features/auth/signup/screens/take_selfie.dart';
-import 'package:avenopay/gen/fonts.gen.dart';
-import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/font_weight_utils.dart';
+import 'package:avenotrust/common/view/common_view_utils.dart';
+import 'package:avenotrust/features/auth/signup/screens/take_selfie.dart';
+import 'package:avenotrust/gen/fonts.gen.dart';
+import 'package:avenotrust/utils/color_utils.dart';
+import 'package:avenotrust/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';

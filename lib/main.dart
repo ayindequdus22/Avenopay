@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:avenopay/gen/fonts.gen.dart';
-import 'package:avenopay/routes.dart';
-import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/common_utils.dart';
-import 'package:avenopay/utils/splash_screen_utils.dart';
+import 'package:avenotrust/gen/fonts.gen.dart';
+import 'package:avenotrust/routes.dart';
+import 'package:avenotrust/utils/color_utils.dart';
+import 'package:avenotrust/utils/common_utils.dart';
+import 'package:avenotrust/utils/splash_screen_utils.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -41,7 +41,10 @@ Future<void> main() async {
   if (GetPlatform.isAndroid) {
     HttpOverrides.global = LEHttpOverrides();
   }
-  var dio = Dio(BaseOptions(sendTimeout: Duration(minutes: 5), connectTimeout: Duration(minutes: 5), receiveTimeout: Duration(minutes: 5)));
+  var dio = Dio(BaseOptions(
+      sendTimeout: Duration(minutes: 5),
+      connectTimeout: Duration(minutes: 5),
+      receiveTimeout: Duration(minutes: 5)));
   dio.interceptors.add(InterceptorsWrapper(onRequest: (request, handler) async {
     //request.headers["secret"] = Env.bmm_mobile_REMOTE_BASEURL;
     var loginToken = await CommonUtils.getLoginToken();
@@ -51,7 +54,13 @@ Future<void> main() async {
     return handler.next(request);
   }));
   if (kDebugMode) {
-    dio.interceptors.add(LogInterceptor(request: true, requestHeader: true, requestBody: true, responseHeader: true, responseBody: true, error: true));
+    dio.interceptors.add(LogInterceptor(
+        request: true,
+        requestHeader: true,
+        requestBody: true,
+        responseHeader: true,
+        responseBody: true,
+        error: true));
   }
   GetStorage getStorage = GetStorage();
   Get.put(getStorage);
@@ -59,7 +68,8 @@ Future<void> main() async {
   Get.put(AppSharedPreferenceHelper(Get.find()) as SharedPreferenceHelper);
   Get.put(AppDatabaseHelper(Get.find()) as DatabaseHelper);
   Get.put(AppDataManager(Get.find(), Get.find(), Get.find()) as DataManager);
-  runApp(MyApp(SignInViewModel().getInitialRoute(), SignInViewModel().isDarkMode()));
+  runApp(MyApp(
+      SignInViewModel().getInitialRoute(), SignInViewModel().isDarkMode()));
 }
 
 class MyApp extends StatefulWidget {
@@ -106,18 +116,35 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     ]);
     CommonUtils.getSystemUIOverlayStyle(context);
     ThemeData lightThemeData = ThemeData(
-      appBarTheme: AppBarTheme(color: Color(0xFFFFFFFF), surfaceTintColor: Color(0xFFFFFFFF), titleTextStyle: TextStyle(color: ColorUtils.BlackColor), iconTheme: IconThemeData(color: ColorUtils.BlackColor)),
+      appBarTheme: AppBarTheme(
+          color: Color(0xFFFFFFFF),
+          surfaceTintColor: Color(0xFFFFFFFF),
+          titleTextStyle: TextStyle(color: ColorUtils.BlackColor),
+          iconTheme: IconThemeData(color: ColorUtils.BlackColor)),
       brightness: Brightness.light,
       splashFactory: NoSplash.splashFactory,
       primaryColor: ColorUtils.WhiteColor,
       scaffoldBackgroundColor: ColorUtils().BackgroundColor,
       fontFamily: FontFamily.sfprodisplay,
-      cardTheme: CardThemeData(elevation: 3, color: Color(0xFFFFFFFF), surfaceTintColor: Color(0xFFFFFFFF), shadowColor: Color(0x4F000000)),
+      cardTheme: CardThemeData(
+          elevation: 3,
+          color: Color(0xFFFFFFFF),
+          surfaceTintColor: Color(0xFFFFFFFF),
+          shadowColor: Color(0x4F000000)),
       inputDecorationTheme: InputDecorationTheme(
         contentPadding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: new BorderSide(color: Colors.transparent, width: 1.3), gapPadding: 0),
-        disabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: new BorderSide(color: Colors.transparent, width: 1.3), gapPadding: 0),
-        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: new BorderSide(color: Color(0xFF2D77FC), width: 1.3), gapPadding: 0),
+        enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: new BorderSide(color: Colors.transparent, width: 1.3),
+            gapPadding: 0),
+        disabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            borderSide: new BorderSide(color: Colors.transparent, width: 1.3),
+            gapPadding: 0),
+        focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(15),
+            borderSide: new BorderSide(color: Color(0xFF2D77FC), width: 1.3),
+            gapPadding: 0),
         border: OutlineInputBorder(),
         fillColor: Color(0xFFF2F2F2),
         hintStyle: TextStyle(color: Color(0xFF757575)),
@@ -126,22 +153,41 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       ),
       dividerTheme: DividerThemeData(color: Color(0xFF14141C)),
       unselectedWidgetColor: Color(0xFFA9A9A9),
-      textSelectionTheme: TextSelectionThemeData(cursorColor: Color(0xFF2C3131), selectionHandleColor: Color(0xFF2C3131)),
+      textSelectionTheme: TextSelectionThemeData(
+          cursorColor: Color(0xFF2C3131),
+          selectionHandleColor: Color(0xFF2C3131)),
     );
 
     ThemeData darkThemeData = ThemeData(
-        appBarTheme: AppBarTheme(color: Color(0xFF010E0E), surfaceTintColor: Color(0xFF010E0E), titleTextStyle: TextStyle(color: ColorUtils.WhiteColor), iconTheme: IconThemeData(color: ColorUtils.WhiteColor)),
+        appBarTheme: AppBarTheme(
+            color: Color(0xFF010E0E),
+            surfaceTintColor: Color(0xFF010E0E),
+            titleTextStyle: TextStyle(color: ColorUtils.WhiteColor),
+            iconTheme: IconThemeData(color: ColorUtils.WhiteColor)),
         brightness: Brightness.dark,
         primaryColor: ColorUtils.BlackColor,
         scaffoldBackgroundColor: ColorUtils().BackgroundColor,
         fontFamily: FontFamily.sfprodisplay,
         splashFactory: NoSplash.splashFactory,
-        cardTheme: CardThemeData(elevation: 3, color: Color(0xFF282828), surfaceTintColor: Color(0xFF282828), shadowColor: Color(0x4F000000)),
+        cardTheme: CardThemeData(
+            elevation: 3,
+            color: Color(0xFF282828),
+            surfaceTintColor: Color(0xFF282828),
+            shadowColor: Color(0x4F000000)),
         inputDecorationTheme: InputDecorationTheme(
           contentPadding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: new BorderSide(color: Colors.transparent, width: 1.3), gapPadding: 0),
-          disabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: new BorderSide(color: Colors.transparent, width: 1.3), gapPadding: 0),
-          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: new BorderSide(color: Color(0xFFE4E4E4), width: 1.3), gapPadding: 0),
+          enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(15),
+              borderSide: new BorderSide(color: Colors.transparent, width: 1.3),
+              gapPadding: 0),
+          disabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(15),
+              borderSide: new BorderSide(color: Colors.transparent, width: 1.3),
+              gapPadding: 0),
+          focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(15),
+              borderSide: new BorderSide(color: Color(0xFFE4E4E4), width: 1.3),
+              gapPadding: 0),
           border: OutlineInputBorder(),
           fillColor: Color(0xFF424242),
           hintStyle: TextStyle(color: Color(0xFFE4E4E4)),
@@ -150,7 +196,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         ),
         dividerTheme: DividerThemeData(color: Color.fromRGBO(20, 20, 28, 1)),
         unselectedWidgetColor: Color(0xFFA2A5A2),
-        textSelectionTheme: TextSelectionThemeData(cursorColor: Color(0xFFFFFFFF), selectionHandleColor: Color(0xFFFFFFFF)));
+        textSelectionTheme: TextSelectionThemeData(
+            cursorColor: Color(0xFFFFFFFF),
+            selectionHandleColor: Color(0xFFFFFFFF)));
     Timer(Duration(seconds: 2), () {
       SplashScreenUtils.remove();
     });

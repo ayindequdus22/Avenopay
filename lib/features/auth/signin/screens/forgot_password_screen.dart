@@ -1,9 +1,9 @@
-import 'package:avenopay/base/base_view.dart';
-import 'package:avenopay/common/view/common_view_utils.dart';
-import 'package:avenopay/common/view/common_widget_utils.dart';
-import 'package:avenopay/features/auth/signup/signup_view_model.dart';
-import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/font_weight_utils.dart';
+import 'package:avenotrust/base/base_view.dart';
+import 'package:avenotrust/common/view/common_view_utils.dart';
+import 'package:avenotrust/common/view/common_widget_utils.dart';
+import 'package:avenotrust/features/auth/signup/signup_view_model.dart';
+import 'package:avenotrust/utils/color_utils.dart';
+import 'package:avenotrust/utils/font_weight_utils.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

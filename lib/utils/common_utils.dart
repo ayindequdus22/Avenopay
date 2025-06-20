@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:avenopay/utils/display_utils.dart';
+import 'package:avenotrust/utils/display_utils.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,12 +14,20 @@ import 'color_utils.dart';
 class CommonUtils {
   static void getSystemUIOverlayStyle(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarBrightness: (!Get.isDarkMode) ? Brightness.dark : Brightness.light, //status bar brigtness
-      statusBarIconBrightness: (!Get.isDarkMode) ? Brightness.dark : Brightness.light, //status barIcon Brightness
+      statusBarBrightness: (!Get.isDarkMode)
+          ? Brightness.dark
+          : Brightness.light, //status bar brigtness
+      statusBarIconBrightness: (!Get.isDarkMode)
+          ? Brightness.dark
+          : Brightness.light, //status barIcon Brightness
       statusBarColor: Colors.transparent,
-      systemNavigationBarColor: ColorUtils().BackgroundColor, //navigation background color
-      systemNavigationBarDividerColor: Colors.transparent, //Navigation bar divider color
-      systemNavigationBarIconBrightness: (!Get.isDarkMode) ? Brightness.dark : Brightness.light, //navigation bar icon
+      systemNavigationBarColor:
+          ColorUtils().BackgroundColor, //navigation background color
+      systemNavigationBarDividerColor:
+          Colors.transparent, //Navigation bar divider color
+      systemNavigationBarIconBrightness: (!Get.isDarkMode)
+          ? Brightness.dark
+          : Brightness.light, //navigation bar icon
     ));
   }
 
@@ -47,8 +55,19 @@ class CommonUtils {
     try {
       await launchUrl(
         Uri.parse(webUrl),
-        customTabsOptions: CustomTabsOptions(colorSchemes: CustomTabsColorSchemes.defaults(toolbarColor: ColorUtils.PrimaryColor), shareState: CustomTabsShareState.on, urlBarHidingEnabled: true, showTitle: true, animations: CustomTabsSystemAnimations.slideIn()),
-        safariVCOptions: SafariViewControllerOptions(preferredBarTintColor: ColorUtils.PrimaryColor, preferredControlTintColor: Colors.white, barCollapsingEnabled: true, entersReaderIfAvailable: false, dismissButtonStyle: SafariViewControllerDismissButtonStyle.close),
+        customTabsOptions: CustomTabsOptions(
+            colorSchemes: CustomTabsColorSchemes.defaults(
+                toolbarColor: ColorUtils.PrimaryColor),
+            shareState: CustomTabsShareState.on,
+            urlBarHidingEnabled: true,
+            showTitle: true,
+            animations: CustomTabsSystemAnimations.slideIn()),
+        safariVCOptions: SafariViewControllerOptions(
+            preferredBarTintColor: ColorUtils.PrimaryColor,
+            preferredControlTintColor: Colors.white,
+            barCollapsingEnabled: true,
+            entersReaderIfAvailable: false,
+            dismissButtonStyle: SafariViewControllerDismissButtonStyle.close),
       );
     } catch (e) {
       debugPrint(e.toString());
@@ -68,21 +87,18 @@ class CommonUtils {
     return result;
   }
 
-static Future<List<File>?> pickImage(BuildContext context, {bool? allowMultiple, FileType? fileType, int? limit}) async {
+  static Future<List<File>?> pickImage(BuildContext context,
+      {bool? allowMultiple, FileType? fileType, int? limit}) async {
     FilePickerResult? pickedImages = await FilePicker.platform.pickFiles(
         allowMultiple: allowMultiple ?? true,
-        allowedExtensions: (fileType == FileType.image)
-            ? null
-            : [
-                'jpg',
-                'png',
-                'jpeg'
-              ],
+        allowedExtensions:
+            (fileType == FileType.image) ? null : ['jpg', 'png', 'jpeg'],
         type: fileType ?? FileType.custom);
     if (pickedImages != null) {
       if (limit != null) {
         if (pickedImages.files.length < limit) {
-          DisplayUtils.showErrorSnackbar(context, "Please select $limit images");
+          DisplayUtils.showErrorSnackbar(
+              context, "Please select $limit images");
           return null;
         } else {
           return pickedImages.files.map((image) {
@@ -91,15 +107,14 @@ static Future<List<File>?> pickImage(BuildContext context, {bool? allowMultiple,
           }).toList();
         }
       } else {
-        final ximage = File(pickedImages.files.first.xFile.path); // getting first file picked
-        return [
-          ximage
-        ];
+        final ximage = File(
+            pickedImages.files.first.xFile.path); // getting first file picked
+        return [ximage];
       }
     } else {
-      DisplayUtils.showErrorSnackbar(context, "Please select ${(limit != null) ? "$limit images" : "an image"}");
+      DisplayUtils.showErrorSnackbar(context,
+          "Please select ${(limit != null) ? "$limit images" : "an image"}");
       return null;
     }
   }
-
 }
