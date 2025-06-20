@@ -1,7 +1,6 @@
 import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/controllers/savings_controller.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -37,7 +36,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
               fontWeight: FontWeightUtils.LightRegular,
             ),
           ),
-          8.sbH,
+          8.verticalSpace,
           inputWidget,
         ],
       ),
@@ -120,7 +119,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    32.sbH,
+                    32.verticalSpace,
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
@@ -132,7 +131,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                             color: ColorUtils.PrimaryColor,
                           ),
                         ),
-                        80.sbW,
+                        80.horizontalSpace,
                         Center(
                           child: Text(
                             'Save Money',
@@ -145,7 +144,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                         ),
                       ],
                     ),
-                    32.sbH,
+                    32.verticalSpace,
                     buildInputSection(
                       label: 'Transfer From',
                       inputWidget: Container(
@@ -158,7 +157,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                         child: Row(
                           children: [
                             Image.asset('assets/ngn.png'),
-                            4.sbW,
+                            4.horizontalSpace,
                             Text(
                               'NGN',
                               style: TextStyle(
@@ -173,7 +172,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                                 color: ColorUtils.Grey50,
                               ),
                             ),
-                            16.sbW,
+                            16.horizontalSpace,
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -185,7 +184,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                                     color: ColorUtils.Grey400,
                                   ),
                                 ),
-                                4.sbH,
+                                4.verticalSpace,
                                 Obx(() => Text(
                                       '₦${controller.getFormattedBalance()}',
                                       style: TextStyle(
@@ -201,7 +200,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                         ),
                       ),
                     ),
-                    32.sbH,
+                    32.verticalSpace,
                     buildInputSection(
                       label: 'Enter Amount',
                       inputWidget: Container(
@@ -214,7 +213,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                         child: Row(
                           children: [
                             Image.asset('assets/ngn.png'),
-                            4.sbW,
+                            4.horizontalSpace,
                             Text(
                               'NGN',
                               style: TextStyle(
@@ -229,7 +228,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                                 color: ColorUtils.Grey50,
                               ),
                             ),
-                            16.sbW,
+                            16.horizontalSpace,
                             Expanded(
                               child: TextField(
                                 controller: _amountController,
@@ -267,7 +266,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                         ),
                       ),
                     ),
-                    32.sbH,
+                    32.verticalSpace,
                     buildInputSection(
                       label: 'Saved to:',
                       inputWidget: Obx(
@@ -319,7 +318,7 @@ class _SaveMoneyScreenState extends State<SaveMoneyScreen> {
                         ),
                       ),
                     ),
-                    40.sbH,
+                    40.verticalSpace,
                     CommonViewUtils.buildOnboardingButton(
                       text: 'Continue',
                       color: controller.enteredAmount.value.isNotEmpty
@@ -564,7 +563,7 @@ class _PinBottomSheetBaseState extends State<PinBottomSheetBase> {
             ),
           ],
         ),
-        12.sbH,
+        12.verticalSpace,
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -576,7 +575,7 @@ class _PinBottomSheetBaseState extends State<PinBottomSheetBase> {
             ),
           ],
         ),
-        8.sbH,
+        8.verticalSpace,
       ],
     );
   }
@@ -601,7 +600,7 @@ class _PinBottomSheetBaseState extends State<PinBottomSheetBase> {
               color: ColorUtils.Grey900,
             ),
           ),
-          24.sbH,
+          24.verticalSpace,
           Obx(
             () => Center(
               child: Pinput(
@@ -625,7 +624,7 @@ class _PinBottomSheetBaseState extends State<PinBottomSheetBase> {
               ),
             ),
           ),
-          16.sbH,
+          16.verticalSpace,
           Obx(
             () => Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -657,7 +656,7 @@ class _PinBottomSheetBaseState extends State<PinBottomSheetBase> {
               ],
             ),
           ),
-          24.sbH,
+          24.verticalSpace,
           InkWell(
             onTap: () {
               Get.back();
@@ -695,7 +694,7 @@ class _PinBottomSheetBaseState extends State<PinBottomSheetBase> {
               ),
             ),
           ),
-          24.sbH,
+          24.verticalSpace,
           _buildKeypad(),
         ],
       ),

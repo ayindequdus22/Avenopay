@@ -1,17 +1,14 @@
 import 'dart:io';
 
-import 'package:avenopay/common/view/common_widget_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
+// import 'package:avenopay/common/view/common_widget_utils.dart';
+// import 'package:avenopay/utils/extensions.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:get/get.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:lazy_load_scrollview/lazy_load_scrollview.dart';
-import 'package:avenopay/common/model/tab_model.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../base/base_view_model.dart';
 import '../../utils/color_utils.dart';
@@ -106,7 +103,7 @@ class CommonViewUtils {
           radius: 10.r,
           color: ColorUtils().BackgroundOverlayColor,
           child: Icon(Icons.arrow_back, size: 20.dm)),
-      10.sbW,
+      10.horizontalSpace,
       Text(title,
           style:
               TextStyle(fontSize: 18.sp, fontWeight: FontWeightUtils.LightBold))
@@ -624,7 +621,7 @@ class CommonViewUtils {
         width: double.infinity,
         decoration: BoxDecoration(
           color: color,
-          borderRadius: 32.rnd,
+          borderRadius: BorderRadius.circular(32.r),
         ),
         child: Center(
           child: (text2 != null && text2.isNotEmpty)

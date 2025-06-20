@@ -72,7 +72,7 @@ class ServiceCardWidget extends StatelessWidget {
             ),
           ],
         ),
-        8.sbH,
+        8.verticalSpace,
         Text(
           label,
           style: TextStyle(

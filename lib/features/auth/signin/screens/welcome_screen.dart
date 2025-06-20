@@ -3,7 +3,6 @@ import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/features/auth/signin/screens/forgot_password_screen.dart';
 import 'package:avenopay/features/auth/signin/screens/verify_identity_screen.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:avenopay/utils/route_constants.dart';
 import 'package:flutter/gestures.dart';
@@ -149,7 +148,7 @@ class _WelcomeBackScreenState extends State<WelcomeBackScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              32.sbH,
+              32.verticalSpace,
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -162,7 +161,7 @@ class _WelcomeBackScreenState extends State<WelcomeBackScreen> {
                           size: 16.sp,
                           color: ColorUtils.Grey400,
                         ),
-                        12.sbW,
+                        12.horizontalSpace,
                         Text(
                           'Back',
                           style: TextStyle(
@@ -214,7 +213,7 @@ class _WelcomeBackScreenState extends State<WelcomeBackScreen> {
                   ),
                 ],
               ),
-              8.sbH,
+              8.verticalSpace,
               Text(
                 "Welcome back",
                 style: TextStyle(
@@ -223,7 +222,7 @@ class _WelcomeBackScreenState extends State<WelcomeBackScreen> {
                   color: ColorUtils.Grey900,
                 ),
               ),
-              4.sbH,
+              4.verticalSpace,
               RichText(
                 text: TextSpan(
                   text:
@@ -274,7 +273,7 @@ class _WelcomeBackScreenState extends State<WelcomeBackScreen> {
                   ),
                 ),
               ),
-              48.sbH,
+              48.verticalSpace,
               Container(
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -287,7 +286,7 @@ class _WelcomeBackScreenState extends State<WelcomeBackScreen> {
                       radius: 32.sp,
                       backgroundColor: ColorUtils.Grey400,
                     ),
-                    16.sbW,
+                    16.horizontalSpace,
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -319,14 +318,14 @@ class _WelcomeBackScreenState extends State<WelcomeBackScreen> {
                 color: ColorUtils.PrimaryColor,
                 textColor: ColorUtils.WhiteColor,
               ),
-              16.sbH,
+              16.verticalSpace,
               CommonViewUtils.buildOnboardingButton(
                 text: "Click to login with Fingerprint",
                 color: Colors.transparent,
                 textColor: ColorUtils.PrimaryColor,
                 onClick: () => _showFingerprintDialog(),
               ),
-              48.sbH,
+              48.verticalSpace,
             ],
           ),
         ),
@@ -506,7 +505,7 @@ class PasswordBottomSheetBase extends StatelessWidget {
             ),
           ],
         ),
-        12.sbH,
+        12.verticalSpace,
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -518,7 +517,7 @@ class PasswordBottomSheetBase extends StatelessWidget {
             ),
           ],
         ),
-        12.sbH,
+        12.verticalSpace,
       ],
     );
   }
@@ -556,7 +555,7 @@ class PasswordBottomSheetBase extends StatelessWidget {
                     controller.isAccountLocked.value
                 ? Column(
                     children: [
-                      16.sbH,
+                      16.verticalSpace,
                       Text(
                         controller.getErrorMessage(),
                         style: TextStyle(
@@ -570,7 +569,7 @@ class PasswordBottomSheetBase extends StatelessWidget {
                   )
                 : SizedBox.shrink();
           }),
-          16.sbH,
+          16.verticalSpace,
           Obx(() => Center(
                 child: Pinput(
                   controller: controller.passwordController,
@@ -599,7 +598,7 @@ class PasswordBottomSheetBase extends StatelessWidget {
                   ),
                 ),
               )),
-          16.sbH,
+          16.verticalSpace,
           Obx(() => Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -631,7 +630,7 @@ class PasswordBottomSheetBase extends StatelessWidget {
                   ),
                 ],
               )),
-          24.sbH,
+          24.verticalSpace,
           InkWell(
             onTap: () {
               Get.dialog(
@@ -668,7 +667,7 @@ class PasswordBottomSheetBase extends StatelessWidget {
               ),
             ),
           ),
-          24.sbH,
+          24.verticalSpace,
           Obx(() => controller.isAccountLocked.value
               ? SizedBox.shrink()
               : _buildKeypad(controller)),

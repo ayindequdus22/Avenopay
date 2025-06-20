@@ -3,7 +3,6 @@ import 'package:avenopay/features/home/screens/download_statement_screen.dart';
 import 'package:avenopay/features/home/screens/statistics_screen.dart';
 import 'package:avenopay/features/home/widgets/transaction_widget.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -96,7 +95,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                 Get.to(() => StatisticsScreen());
               },
             ),
-            8.sbH,
+            8.verticalSpace,
             ListTile(
               leading: Container(
                 width: 48.w,
@@ -169,7 +168,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                         color: ColorUtils.PrimaryColor,
                       ),
                     ),
-                    8.sbW,
+                    8.horizontalSpace,
                     Text(
                       'Transactions',
                       style: TextStyle(
@@ -212,7 +211,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                           });
                         },
                       ),
-                      8.sbW,
+                      8.horizontalSpace,
                       FilterTab(
                         label: 'Successful',
                         isSelected: _selectedFilter == 'Successful',
@@ -222,7 +221,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                           });
                         },
                       ),
-                      8.sbW,
+                      8.horizontalSpace,
                       FilterTab(
                         label: 'Pending',
                         isSelected: _selectedFilter == 'Pending',
@@ -232,7 +231,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                           });
                         },
                       ),
-                      8.sbW,
+                      8.horizontalSpace,
                       FilterTab(
                         label: 'Cancelled',
                         isSelected: _selectedFilter == 'Cancelled',
@@ -245,7 +244,7 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                     ],
                   ),
                 ),
-                24.sbH,
+                24.verticalSpace,
                 ...groupedTransactions.entries.map((entry) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -258,9 +257,9 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                           fontWeight: FontWeightUtils.Regular,
                         ),
                       ),
-                      8.sbH,
+                      8.verticalSpace,
                       TransactionWidget(transactions: entry.value),
-                      16.sbH,
+                      16.verticalSpace,
                     ],
                   );
                 }).toList(),

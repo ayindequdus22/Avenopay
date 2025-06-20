@@ -231,7 +231,7 @@ class _ScanDocumentScreenState extends State<ScanDocumentScreen>
                   size: 32.sp,
                 ),
               ),
-              32.sbH,
+              32.verticalSpace,
               Text(
                 "Scan Complete",
                 style: TextStyle(
@@ -241,7 +241,7 @@ class _ScanDocumentScreenState extends State<ScanDocumentScreen>
                 ),
                 textAlign: TextAlign.center,
               ),
-              8.sbH,
+              8.verticalSpace,
               Text(
                 "Your document has been uploaded successfully. Next, capture face for your profile.",
                 style: TextStyle(

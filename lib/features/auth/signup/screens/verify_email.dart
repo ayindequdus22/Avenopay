@@ -3,7 +3,6 @@ import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/features/auth/signup/screens/take_selfie.dart';
 import 'package:avenopay/gen/fonts.gen.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -84,7 +83,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  32.sbH,
+                  32.verticalSpace,
                   GestureDetector(
                     onTap: () => Get.back(),
                     child: Row(
@@ -94,7 +93,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                           size: 16.sp,
                           color: ColorUtils.Grey400,
                         ),
-                        12.sbW,
+                        12.horizontalSpace,
                         Text(
                           'Back',
                           style: TextStyle(
@@ -106,7 +105,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       ],
                     ),
                   ),
-                  8.sbH,
+                  8.verticalSpace,
                   Text(
                     "Verify email address",
                     style: TextStyle(
@@ -124,7 +123,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       fontWeight: FontWeightUtils.LightRegular,
                     ),
                   ),
-                  24.sbH,
+                  24.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -138,7 +137,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       ),
                     ],
                   ),
-                  16.sbH,
+                  16.verticalSpace,
                   Center(
                     child: Pinput(
                       controller: _pinController,
@@ -160,7 +159,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       ),
                     ),
                   ),
-                  48.sbH,
+                  48.verticalSpace,
                   InkWell(
                     onTap: _remainingSeconds == 0 ? _resendCode : null,
                     child: Text(
@@ -174,7 +173,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       ),
                     ),
                   ),
-                  16.sbH,
+                  16.verticalSpace,
                   InkWell(
                     onTap: null,
                     child: Text(
@@ -186,7 +185,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       ),
                     ),
                   ),
-                  32.sbH,
+                  32.verticalSpace,
                   Hero(
                     tag: "get-started-ref",
                     child: CommonViewUtils.buildOnboardingButton(
@@ -368,7 +367,7 @@ class _PinBottomSheetBaseState extends State<PinBottomSheetBase> {
             ),
           ],
         ),
-        12.sbH,
+        12.verticalSpace,
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -380,7 +379,7 @@ class _PinBottomSheetBaseState extends State<PinBottomSheetBase> {
             ),
           ],
         ),
-        12.sbH,
+        12.verticalSpace,
       ],
     );
   }
@@ -404,7 +403,7 @@ class _PinBottomSheetBaseState extends State<PinBottomSheetBase> {
               color: ColorUtils.Grey900,
             ),
           ),
-          24.sbH,
+          24.verticalSpace,
           Center(
             child: Pinput(
               controller: _pinController,
@@ -518,8 +517,7 @@ class SuccessDialog extends StatelessWidget {
         borderRadius: BorderRadius.circular(8.r),
       ),
       backgroundColor: Colors.white,
-      insetPadding:
-          EdgeInsets.symmetric(horizontal: 16.w, vertical: 0),
+      insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 32.h, horizontal: 16.w),
         child: Column(

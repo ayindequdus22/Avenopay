@@ -43,7 +43,7 @@ class ProfileSection extends StatelessWidget {
             fontWeight: FontWeightUtils.LightRegular,
           ),
         ),
-        8.sbH,
+        8.verticalSpace,
         Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           decoration: BoxDecoration(

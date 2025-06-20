@@ -1,7 +1,6 @@
 import 'package:avenopay/base/base_view.dart';
 import 'package:avenopay/common/view/bottom_sheet_view_utils.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:avenopay/utils/route_constants.dart';
 import 'package:camera/camera.dart';
@@ -50,7 +49,7 @@ class VerificationCard extends StatelessWidget {
                 color: ColorUtils.PrimaryColor,
               ),
             ),
-            16.sbW,
+            16.horizontalSpace,
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +62,7 @@ class VerificationCard extends StatelessWidget {
                       color: ColorUtils.Grey900,
                     ),
                   ),
-                  4.sbH,
+                  4.verticalSpace,
                   Text(
                     subtitle,
                     style: TextStyle(
@@ -530,7 +529,7 @@ class OTPBottomSheetBase extends StatelessWidget {
             ),
           ],
         ),
-        12.sbH,
+        12.verticalSpace,
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -542,7 +541,7 @@ class OTPBottomSheetBase extends StatelessWidget {
             ),
           ],
         ),
-        12.sbH,
+        12.verticalSpace,
       ],
     );
   }
@@ -577,7 +576,7 @@ class OTPBottomSheetBase extends StatelessWidget {
               color: ColorUtils.Grey900,
             ),
           ),
-          16.sbH,
+          16.verticalSpace,
           Obx(() {
             return controller.showError.value ||
                     controller.isAccountLocked.value
@@ -600,7 +599,7 @@ class OTPBottomSheetBase extends StatelessWidget {
                   )
                 : SizedBox.shrink();
           }),
-          16.sbH,
+          16.verticalSpace,
           Obx(() => Center(
                 child: Pinput(
                   controller: controller.otpController,
@@ -629,7 +628,7 @@ class OTPBottomSheetBase extends StatelessWidget {
                   ),
                 ),
               )),
-          24.sbH,
+          24.verticalSpace,
           Obx(() => controller.isAccountLocked.value
               ? SizedBox.shrink()
               : _buildKeypad(controller)),
@@ -655,16 +654,16 @@ class VerifyIdentityScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              32.sbH,
+              32.verticalSpace,
               _buildBackButton(),
-              24.sbH,
+              24.verticalSpace,
               _buildTitle(),
-              16.sbH,
+              16.verticalSpace,
               _buildSubtitle(),
-              32.sbH,
+              32.verticalSpace,
               _buildVerificationOptions(context),
               Spacer(),
-              48.sbH,
+              48.verticalSpace,
             ],
           ),
         ),
@@ -682,7 +681,7 @@ class VerifyIdentityScreen extends StatelessWidget {
             size: 16.sp,
             color: ColorUtils.Grey400,
           ),
-          12.sbW,
+          12.horizontalSpace,
           Text(
             'Back',
             style: TextStyle(
@@ -729,7 +728,7 @@ class VerifyIdentityScreen extends StatelessWidget {
             Get.to(() => CameraPreviewScreen());
           },
         ),
-        16.sbH,
+        16.verticalSpace,
         VerificationCard(
           icon: Icons.mail,
           title: 'Send an OTP to email address',

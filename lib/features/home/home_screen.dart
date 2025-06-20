@@ -5,7 +5,6 @@ import 'package:avenopay/features/home/widgets/service_card_widget.dart';
 import 'package:avenopay/features/home/widgets/transaction_widget.dart';
 import 'package:avenopay/features/home/widgets/verify_bottom_sheet.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +56,7 @@ class HomeScreen extends StatelessWidget {
                       radius: 16,
                       backgroundImage: AssetImage('assets/profile.png'),
                     ),
-                    8.sbW,
+                    8.horizontalSpace,
                     Text(
                       'Hi John',
                       style: TextStyle(
@@ -75,13 +74,13 @@ class HomeScreen extends StatelessWidget {
                       color: ColorUtils.Grey400,
                       size: 24.sp,
                     ),
-                    16.sbW,
+                    16.horizontalSpace,
                     Icon(
                       Icons.qr_code_scanner_outlined,
                       color: ColorUtils.Grey400,
                       size: 24.sp,
                     ),
-                    16.sbW,
+                    16.horizontalSpace,
                     Icon(
                       Icons.notifications,
                       color: ColorUtils.Grey400,
@@ -104,7 +103,7 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // 8.sbH,
+                // 8.verticalSpace,
                 Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 16.w,
@@ -132,7 +131,7 @@ class HomeScreen extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                              4.sbW,
+                              4.horizontalSpace,
                               GestureDetector(
                                 onTap: () {
                                   homeController.toggleBalanceVisibility();
@@ -170,7 +169,7 @@ class HomeScreen extends StatelessWidget {
                                         ? 'assets/ngn.png'
                                         : 'assets/usa.png',
                                   ),
-                                  4.sbW,
+                                  4.horizontalSpace,
                                   Text(
                                     homeController.selectedCurrency.value,
                                     style: TextStyle(
@@ -190,7 +189,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      4.sbH,
+                      4.verticalSpace,
                       Obx(
                         () => Text(
                           homeController.isBalanceVisible.value
@@ -205,7 +204,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      4.sbH,
+                      4.verticalSpace,
                       Obx(
                         () => RichText(
                           text: TextSpan(
@@ -233,7 +232,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      16.sbH,
+                      16.verticalSpace,
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -247,7 +246,7 @@ class HomeScreen extends StatelessWidget {
                                   fontWeight: FontWeightUtils.LightRegular,
                                 ),
                               ),
-                              4.sbW,
+                              4.horizontalSpace,
                               Icon(
                                 Icons.keyboard_arrow_right,
                                 size: 16.sp,
@@ -292,7 +291,7 @@ class HomeScreen extends StatelessWidget {
                                     size: 16.sp,
                                     color: ColorUtils.PrimaryColor,
                                   ),
-                                  4.sbW,
+                                  4.horizontalSpace,
                                   Text(
                                     'Fund account',
                                     style: TextStyle(
@@ -310,7 +309,7 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                24.sbH,
+                24.verticalSpace,
                 GridView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
@@ -345,7 +344,7 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        8.sbH,
+                        8.verticalSpace,
                         Text(
                           bankService['label'],
                           style: TextStyle(
@@ -358,7 +357,7 @@ class HomeScreen extends StatelessWidget {
                     );
                   },
                 ),
-                24.sbH,
+                24.verticalSpace,
                 Container(
                   padding: EdgeInsets.symmetric(
                     vertical: 16.h,
@@ -386,7 +385,7 @@ class HomeScreen extends StatelessWidget {
                     },
                   ),
                 ),
-                24.sbH,
+                24.verticalSpace,
                 Container(
                   padding: EdgeInsets.symmetric(
                     vertical: 16.h,
@@ -403,7 +402,7 @@ class HomeScreen extends StatelessWidget {
                         width: 48.w,
                         height: 48.h,
                       ),
-                      16.sbW,
+                      16.horizontalSpace,
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -416,7 +415,7 @@ class HomeScreen extends StatelessWidget {
                                 color: ColorUtils.Grey900,
                               ),
                             ),
-                            4.sbH,
+                            4.verticalSpace,
                             Text(
                               'Save up to ₦1m and get up to 100k interest',
                               style: TextStyle(
@@ -428,7 +427,7 @@ class HomeScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      32.sbW,
+                      32.horizontalSpace,
                       InkWell(
                         onTap: () {},
                         child: Container(
@@ -453,7 +452,7 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                24.sbH,
+                24.verticalSpace,
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -482,7 +481,7 @@ class HomeScreen extends StatelessWidget {
                                   fontWeight: FontWeightUtils.Regular,
                                 ),
                               ),
-                              4.sbW,
+                              4.horizontalSpace,
                               Icon(
                                 Icons.keyboard_arrow_right,
                                 color: ColorUtils.PrimaryColor,
@@ -493,14 +492,14 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    8.sbH,
+                    8.verticalSpace,
                     TransactionWidget(
                       transactions:
                           homeController.transactions.take(3).toList(),
                     ),
                   ],
                 ),
-                8.sbH,
+                8.verticalSpace,
               ],
             ),
           ),

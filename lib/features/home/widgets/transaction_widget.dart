@@ -1,6 +1,5 @@
 // lib/features/home/widgets/transaction_widget.dart
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -81,7 +80,7 @@ class TransactionWidget extends StatelessWidget {
                     size: 24.sp,
                   ),
                 ),
-                8.sbH,
+                8.verticalSpace,
                 Text(
                   'No transactions yet',
                   style: TextStyle(
@@ -150,7 +149,7 @@ class TransactionWidget extends StatelessWidget {
                           ),
                         ],
                       ),
-                      16.sbW,
+                      16.horizontalSpace,
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,7 +162,7 @@ class TransactionWidget extends StatelessWidget {
                                 color: ColorUtils.Grey900,
                               ),
                             ),
-                            4.sbH,
+                            4.verticalSpace,
                             Text(
                               transaction['date'],
                               style: TextStyle(
@@ -186,7 +185,7 @@ class TransactionWidget extends StatelessWidget {
                               color: ColorUtils.Grey900,
                             ),
                           ),
-                          4.sbH,
+                          4.verticalSpace,
                           Text(
                             transaction['status'],
                             style: TextStyle(

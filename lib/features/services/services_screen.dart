@@ -1,6 +1,5 @@
 import 'package:avenopay/features/home/widgets/service_card_widget.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -56,7 +55,7 @@ class ServicesScreen extends StatelessWidget {
                   size: 24.sp,
                   color: ColorUtils.PrimaryColor,
                 ),
-                8.sbW,
+                8.horizontalSpace,
                 Text(
                   'Services',
                   style: TextStyle(
@@ -100,7 +99,7 @@ class ServicesScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      16.sbH,
+                      16.verticalSpace,
                       GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
@@ -122,7 +121,7 @@ class ServicesScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                24.sbH,
+                24.verticalSpace,
                 Container(
                   padding: EdgeInsets.symmetric(vertical: 16.h),
                   decoration: BoxDecoration(
@@ -143,7 +142,7 @@ class ServicesScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      16.sbH,
+                      16.verticalSpace,
                       GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
@@ -165,7 +164,7 @@ class ServicesScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                24.sbH,
+                24.verticalSpace,
                 Container(
                   padding: EdgeInsets.symmetric(vertical: 16.h),
                   decoration: BoxDecoration(
@@ -186,7 +185,7 @@ class ServicesScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      16.sbH,
+                      16.verticalSpace,
                       GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),

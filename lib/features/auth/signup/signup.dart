@@ -34,7 +34,7 @@ class Signup extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    20.sbH,
+                    20.verticalSpace,
                     // Row(
                     //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     //   crossAxisAlignment: CrossAxisAlignment.center,
@@ -53,7 +53,7 @@ class Signup extends StatelessWidget {
                     // ),
                     //   ],
                     // ),
-                    8.sbH,
+                    8.verticalSpace,
                     Expanded(
                       child: Visibility(
                           visible: viewModel.signUpStep.value == 1,
@@ -103,18 +103,17 @@ class Signup extends StatelessWidget {
                       ))
                 ],
                 style: TextStyle(
-                  fontSize: 16.sp,
-                  color: ColorUtils.Grey400,
-                  fontWeight: FontWeightUtils.LightRegular,
-                  fontFamily: FontFamily.sfprodisplay
-                )),
+                    fontSize: 16.sp,
+                    color: ColorUtils.Grey400,
+                    fontWeight: FontWeightUtils.LightRegular,
+                    fontFamily: FontFamily.sfprodisplay)),
           ),
         ),
-        25.sbH,
+        25.verticalSpace,
         _buildUserDetailEntry(context, viewModel),
-        32.sbH,
+        32.verticalSpace,
         _buildTermsView(context, viewModel),
-        32.sbH,
+        32.verticalSpace,
         _buildGoogleSignupBox(context),
         Spacer(),
       ],
@@ -160,7 +159,7 @@ class Signup extends StatelessWidget {
             viewModel.firstnameController,
             TextInputType.text,
             null),
-        16.sbH,
+        16.verticalSpace,
         CommonWidgetUtils().buildCreateAccountTextField(
             context,
             viewModel,
@@ -171,7 +170,7 @@ class Signup extends StatelessWidget {
             viewModel.lastnameController,
             TextInputType.text,
             null),
-        16.sbH,
+        16.verticalSpace,
         CommonWidgetUtils().buildPhoneNumberTextField(
           context,
           viewModel,
@@ -198,7 +197,7 @@ class Signup extends StatelessWidget {
         //         side: BorderSide(color: ColorUtils.GrayDarkColor),
         //         activeColor: ColorUtils.PrimaryColor,
         //         onChanged: (value) => viewModel.termsListener.value = value!),
-        //     7.sbW,
+        //     7.horizontalSpace,
         // Expanded(
         //   child:
         RichText(
@@ -220,7 +219,7 @@ class Signup extends StatelessWidget {
         // ),
         //   ],
         // ),
-        20.sbH,
+        20.verticalSpace,
         Hero(
           tag: "get-started-ref",
           child: CommonViewUtils.buildOnboardingButton(
@@ -303,7 +302,7 @@ class Signup extends StatelessWidget {
   //             textAlign: TextAlign.center,
   //             style: TextStyle(
   //                 fontSize: 22.sp, fontWeight: FontWeightUtils.LightBold)),
-  //         25.sbH,
+  //         25.verticalSpace,
   //         Column(
   //           crossAxisAlignment: CrossAxisAlignment.stretch,
   //           children: DataUtils.userDetailEntryTypeList.map((entryModel) {
@@ -326,7 +325,7 @@ class Signup extends StatelessWidget {
   //                   children: [
   //                     Icon(entryModel.icon,
   //                         size: 23.dm, color: ColorUtils().InActiveColor),
-  //                     15.sbW,
+  //                     15.horizontalSpace,
   //                     Text(
   //                       entryModel.hint,
   //                       style: TextStyle(

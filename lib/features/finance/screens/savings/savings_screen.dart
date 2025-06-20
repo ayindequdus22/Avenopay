@@ -4,7 +4,6 @@ import 'package:avenopay/features/finance/screens/savings/pocket_details_screen.
 import 'package:avenopay/features/finance/screens/savings/pocket_settings_screen.dart';
 import 'package:avenopay/gen/fonts.gen.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -66,7 +65,7 @@ class SavingsScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                24.sbW,
+                24.horizontalSpace,
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -78,7 +77,7 @@ class SavingsScreen extends StatelessWidget {
                         fontWeight: FontWeightUtils.Regular,
                       ),
                     ),
-                    4.sbH,
+                    4.verticalSpace,
                     RichText(
                       text: TextSpan(
                         text: '$amountSaved ',
@@ -100,7 +99,7 @@ class SavingsScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    16.sbH,
+                    16.verticalSpace,
                     Text(
                       'Deadline: $deadline',
                       style: TextStyle(
@@ -146,7 +145,7 @@ class SavingsScreen extends StatelessWidget {
                         color: ColorUtils.PrimaryColor,
                       ),
                     ),
-                    8.sbW,
+                    8.horizontalSpace,
                     Text(
                       'Savings',
                       style: TextStyle(
@@ -173,7 +172,7 @@ class SavingsScreen extends StatelessWidget {
       body: Obx(() => ListView(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
             children: [
-              16.sbH,
+              16.verticalSpace,
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
                 width: double.infinity,
@@ -188,7 +187,7 @@ class SavingsScreen extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        3.sbH,
+                        3.verticalSpace,
                         Text(
                           'Total Savings',
                           style: TextStyle(
@@ -197,7 +196,7 @@ class SavingsScreen extends StatelessWidget {
                             fontSize: 14.sp,
                           ),
                         ),
-                        4.sbH,
+                        4.verticalSpace,
                         Text(
                           '₦1,000,000.00',
                           style: TextStyle(
@@ -216,7 +215,7 @@ class SavingsScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              32.sbH,
+              32.verticalSpace,
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -228,7 +227,7 @@ class SavingsScreen extends StatelessWidget {
                       fontWeight: FontWeightUtils.Regular,
                     ),
                   ),
-                  8.sbH,
+                  8.verticalSpace,
                   Container(
                     padding: EdgeInsets.symmetric(vertical: 4.h),
                     decoration: BoxDecoration(

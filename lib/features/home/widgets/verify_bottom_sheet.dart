@@ -37,7 +37,7 @@ class VerifyBottomSheet extends StatelessWidget {
               size: 48.sp,
             ),
           ),
-          32.sbH,
+          32.verticalSpace,
           Text(
             'Verify your account',
             style: TextStyle(
@@ -47,7 +47,7 @@ class VerifyBottomSheet extends StatelessWidget {
             ),
             textAlign: TextAlign.center,
           ),
-          8.sbH,
+          8.verticalSpace,
           Text(
             'Verify your account to start enjoying all the features on Avenotrust app.',
             style: TextStyle(
@@ -57,7 +57,7 @@ class VerifyBottomSheet extends StatelessWidget {
             ),
             textAlign: TextAlign.center,
           ),
-          32.sbH,
+          32.verticalSpace,
           CommonViewUtils.buildOnboardingButton(
             onClick: () {
               Get.back();
@@ -73,7 +73,7 @@ class VerifyBottomSheet extends StatelessWidget {
             color: ColorUtils.PrimaryColor,
             textColor: ColorUtils.WhiteColor,
           ),
-          8.sbH,
+          8.verticalSpace,
           CommonViewUtils.buildOnboardingButton(
             text: "Cancel",
             color: Colors.transparent,

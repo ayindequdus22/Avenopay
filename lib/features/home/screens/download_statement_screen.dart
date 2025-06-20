@@ -2,7 +2,6 @@ import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/controllers/home_controller.dart';
 import 'package:avenopay/features/home/screens/transaction_history_screen.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:excel/excel.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +78,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                         color: ColorUtils.PrimaryColor,
                       ),
                     ),
-                    8.sbW,
+                    8.horizontalSpace,
                     Text(
                       'Download Statement',
                       style: TextStyle(
@@ -127,7 +126,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                           fontWeight: FontWeightUtils.Regular,
                         ),
                       ),
-                      16.sbH,
+                      16.verticalSpace,
                       Container(
                         decoration: BoxDecoration(
                           color: ColorUtils.Grey50,
@@ -161,7 +160,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                           ],
                         ),
                       ),
-                      24.sbH,
+                      24.verticalSpace,
                       Text(
                         'Start Date',
                         style: TextStyle(
@@ -170,7 +169,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                           fontWeight: FontWeightUtils.LightRegular,
                         ),
                       ),
-                      8.sbH,
+                      8.verticalSpace,
                       TextField(
                         controller: _startDateController,
                         decoration: InputDecoration(
@@ -201,7 +200,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                           ),
                         ),
                       ),
-                      16.sbH,
+                      16.verticalSpace,
                       Text(
                         'End Date',
                         style: TextStyle(
@@ -210,7 +209,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                           fontWeight: FontWeightUtils.LightRegular,
                         ),
                       ),
-                      8.sbH,
+                      8.verticalSpace,
                       TextField(
                         controller: _startDateController,
                         decoration: InputDecoration(
@@ -243,7 +242,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                     ],
                   ),
                 ),
-                16.sbH,
+                16.verticalSpace,
                 Container(
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -261,7 +260,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                           fontWeight: FontWeightUtils.LightRegular,
                         ),
                       ),
-                      8.sbH,
+                      8.verticalSpace,
                       TextField(
                         controller: _emailController,
                         decoration: InputDecoration(
@@ -289,7 +288,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                     ],
                   ),
                 ),
-                16.sbH,
+                16.verticalSpace,
                 Container(
                   padding: EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -307,7 +306,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                           fontWeight: FontWeightUtils.LightRegular,
                         ),
                       ),
-                      8.sbH,
+                      8.verticalSpace,
                       DropdownButtonFormField<String>(
                         value: _selectedFormat,
                         decoration: InputDecoration(
@@ -353,7 +352,7 @@ class _DownloadStatementScreenState extends State<DownloadStatementScreen> {
                     ],
                   ),
                 ),
-                24.sbH,
+                24.verticalSpace,
                 CommonViewUtils.buildOnboardingButton(
                   text: 'Export to $_selectedFormat',
                   color: ColorUtils.PrimaryColor,

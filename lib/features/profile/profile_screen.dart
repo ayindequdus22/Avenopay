@@ -1,6 +1,5 @@
 import 'package:avenopay/features/profile/widgets/profile_section.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +26,7 @@ class ProfileScreen extends StatelessWidget {
                     radius: 32,
                     backgroundImage: AssetImage('assets/profile.png'),
                   ),
-                  16.sbW,
+                  16.horizontalSpace,
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,7 +39,7 @@ class ProfileScreen extends StatelessWidget {
                             fontWeight: FontWeightUtils.Regular,
                           ),
                         ),
-                        4.sbH,
+                        4.verticalSpace,
                         Text(
                           'ID: 1273903820',
                           style: TextStyle(
@@ -49,7 +48,7 @@ class ProfileScreen extends StatelessWidget {
                             fontWeight: FontWeightUtils.LightRegular,
                           ),
                         ),
-                        4.sbH,
+                        4.verticalSpace,
                         Row(
                           children: [
                             Stack(
@@ -66,7 +65,7 @@ class ProfileScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            4.sbW,
+                            4.horizontalSpace,
                             Text(
                               'Tier 1',
                               style: TextStyle(
@@ -82,7 +81,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              32.sbH,
+              32.verticalSpace,
               ProfileSection(
                 title: 'ACCOUNT',
                 items: [
@@ -112,7 +111,7 @@ class ProfileScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        2.sbW,
+                        2.horizontalSpace,
                         Icon(
                           Icons.chevron_right_rounded,
                           color: ColorUtils.Grey400,
@@ -132,7 +131,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              32.sbH,
+              32.verticalSpace,
               ProfileSection(
                 title: 'SECURITY',
                 items: [
@@ -159,7 +158,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              32.sbH,
+              32.verticalSpace,
               ProfileSection(
                 title: 'OTHERS',
                 items: [
@@ -193,7 +192,7 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              15.sbH,
+              15.verticalSpace,
               ProfileSection(
                 title: "",
                 items: [
@@ -204,7 +203,7 @@ class ProfileScreen extends StatelessWidget {
                   ProfileSectionItem(icon: Icons.info, title: 'About'),
                 ],
               ),
-              32.sbH,
+              32.verticalSpace,
               InkWell(
                 onTap: () {
                   Get.snackbar(

@@ -1,6 +1,5 @@
 import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,7 +35,7 @@ class _CreatePocketScreenState extends State<CreatePocketScreen> {
               fontWeight: FontWeightUtils.LightRegular,
             ),
           ),
-          8.sbH,
+          8.verticalSpace,
           inputWidget,
         ],
       ),
@@ -103,7 +102,7 @@ class _CreatePocketScreenState extends State<CreatePocketScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              32.sbH,
+              32.verticalSpace,
               InkWell(
                 onTap: () => Get.back(),
                 child: Row(
@@ -113,7 +112,7 @@ class _CreatePocketScreenState extends State<CreatePocketScreen> {
                       size: 16.sp,
                       color: ColorUtils.Grey400,
                     ),
-                    12.sbW,
+                    12.horizontalSpace,
                     Text(
                       'Back',
                       style: TextStyle(
@@ -125,7 +124,7 @@ class _CreatePocketScreenState extends State<CreatePocketScreen> {
                   ],
                 ),
               ),
-              8.sbH,
+              8.verticalSpace,
               Text(
                 'Create a Pocket',
                 style: TextStyle(
@@ -134,7 +133,7 @@ class _CreatePocketScreenState extends State<CreatePocketScreen> {
                   fontWeight: FontWeightUtils.Regular,
                 ),
               ),
-              4.sbH,
+              4.verticalSpace,
               Text(
                 'Save with intention. Create a pocket for anything you\'re working towards.',
                 style: TextStyle(
@@ -143,7 +142,7 @@ class _CreatePocketScreenState extends State<CreatePocketScreen> {
                   fontWeight: FontWeightUtils.LightRegular,
                 ),
               ),
-              32.sbH,
+              32.verticalSpace,
               buildInputSection(
                 label: 'Goal',
                 inputWidget: buildTextField(
@@ -151,7 +150,7 @@ class _CreatePocketScreenState extends State<CreatePocketScreen> {
                   hintText: 'What you\'re saving for?',
                 ),
               ),
-              16.sbH,
+              16.verticalSpace,
               buildInputSection(
                 label: 'Target Amount',
                 inputWidget: buildTextField(
@@ -159,7 +158,7 @@ class _CreatePocketScreenState extends State<CreatePocketScreen> {
                   hintText: 'How much do you want to save?',
                 ),
               ),
-              16.sbH,
+              16.verticalSpace,
               buildInputSection(
                 label: 'Deadline',
                 inputWidget: buildTextField(
@@ -174,7 +173,7 @@ class _CreatePocketScreenState extends State<CreatePocketScreen> {
                   ),
                 ),
               ),
-              16.sbH,
+              16.verticalSpace,
               buildInputSection(
                 label: 'Set reminder',
                 inputWidget: DropdownButtonFormField<String>(
@@ -219,7 +218,7 @@ class _CreatePocketScreenState extends State<CreatePocketScreen> {
                   },
                 ),
               ),
-              32.sbH,
+              32.verticalSpace,
               CommonViewUtils.buildOnboardingButton(
                 text: 'Create Pocket',
                 color: ColorUtils.PrimaryColor,

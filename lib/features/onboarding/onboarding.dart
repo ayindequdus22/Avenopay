@@ -25,7 +25,7 @@ class Onboarding extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             _buildScrollProgressIndicator(viewModel),
-            24.sbH,
+            24.verticalSpace,
             Expanded(
               child: PageView(
                 controller: viewModel.pageController,
@@ -59,7 +59,7 @@ class Onboarding extends StatelessWidget {
                       },
                     ),
             ),
-            16.sbH,
+            16.verticalSpace,
             Align(
                 alignment: Alignment.center,
                 child: (viewModel.currentPageIndex.value == 2)
@@ -81,7 +81,7 @@ class Onboarding extends StatelessWidget {
                           Get.toNamed(RouteConstants.INTRO);
                         },
                       )),
-            80.sbH
+            80.verticalSpace
           ]),
         ),
       ),
@@ -105,8 +105,9 @@ class Onboarding extends StatelessWidget {
           width: 106.w,
           height: 4.h,
           decoration: BoxDecoration(
-            color:
-                isActive ? ColorUtils.PrimaryColor : ColorUtils.PrimaryLightColor,
+            color: isActive
+                ? ColorUtils.PrimaryColor
+                : ColorUtils.PrimaryLightColor,
             borderRadius: 8.rnd,
           ),
         );

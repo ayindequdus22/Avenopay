@@ -6,7 +6,6 @@ import 'package:avenopay/features/auth/signin/screens/welcome_screen.dart';
 import 'package:avenopay/features/auth/signup/signup_view_model.dart';
 import 'package:avenopay/gen/fonts.gen.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:avenopay/utils/route_constants.dart';
 import 'package:flutter/cupertino.dart';
@@ -33,7 +32,7 @@ class SignIn extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  20.sbH,
+                  20.verticalSpace,
                   Text(
                     'RETURNING USERS',
                     style: TextStyle(
@@ -42,7 +41,7 @@ class SignIn extends StatelessWidget {
                       fontWeight: FontWeightUtils.LightRegular,
                     ),
                   ),
-                  8.sbH,
+                  8.verticalSpace,
                   Expanded(
                     child: Visibility(
                       visible: true,
@@ -79,7 +78,7 @@ class SignIn extends StatelessWidget {
             color: ColorUtils.Grey900,
           ),
         ),
-        4.sbH,
+        4.verticalSpace,
         GestureDetector(
           onTap: () => Get.toNamed(RouteConstants.SIGNUP),
           child: RichText(
@@ -106,7 +105,7 @@ class SignIn extends StatelessWidget {
             ),
           ),
         ),
-        32.sbH,
+        32.verticalSpace,
         CommonWidgetUtils().buildCreateAccountTextField(
           context,
           viewModel,
@@ -118,9 +117,9 @@ class SignIn extends StatelessWidget {
           TextInputType.emailAddress,
           null,
         ),
-        8.sbH,
+        8.verticalSpace,
         _buildRememberMeAndForgotPassword(context, viewModel, isChecked),
-        32.sbH,
+        32.verticalSpace,
         CommonViewUtils.buildOnboardingButton(
           onClick: () {
             Get.to(() => WelcomeBackScreen());
@@ -153,7 +152,7 @@ class SignIn extends StatelessWidget {
                 color: ColorUtils.Grey400,
               ),
             ),
-            8.sbW,
+            8.horizontalSpace,
             Text(
               'Remember Me',
               style: TextStyle(

@@ -1,6 +1,5 @@
 import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -96,7 +95,7 @@ class CardsScreen extends StatelessWidget {
           child: Column(
             children: [
               Image.asset('assets/no_virtual_card.png'),
-              48.sbH,
+              48.verticalSpace,
               ReusableListTile(
                 icon: Icons.electric_bolt,
                 title: Text(
@@ -110,7 +109,7 @@ class CardsScreen extends StatelessWidget {
                 subtitle:
                     'Shop from any online store and manage subscriptions.',
               ),
-              8.sbH,
+              8.verticalSpace,
               ReusableListTile(
                 icon: Icons.point_of_sale,
                 title: Text.rich(
@@ -146,7 +145,7 @@ class CardsScreen extends StatelessWidget {
                 subtitle:
                     'Platform like Wise, Stripe, Open AI, Paypal Mobbins, Facebook, Twitter and Google',
               ),
-              24.sbH,
+              24.verticalSpace,
               GetBuilder<CardsController>(
                 builder: (controller) => CheckboxListTile(
                   value: controller.isChecked.value,
@@ -215,7 +214,7 @@ class CardsScreen extends StatelessWidget {
                   checkColor: ColorUtils.WhiteColor,
                 ),
               ),
-              24.sbH,
+              24.verticalSpace,
               CommonViewUtils.buildOnboardingButton(
                 onClick: () {
                   if (controller.isChecked.value) {
@@ -256,7 +255,7 @@ class CardsScreen extends StatelessWidget {
           size: 24.sp,
           color: ColorUtils.PrimaryColor,
         ),
-        8.sbW,
+        8.horizontalSpace,
         Text(
           'Cards',
           style: TextStyle(

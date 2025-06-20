@@ -1,7 +1,6 @@
 import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/features/auth/signup/screens/scan_document.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,7 +32,7 @@ class _VerifyDocumentScreenState extends State<VerifyDocumentScreen> {
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: ListView(
           children: [
-            32.sbH,
+            32.verticalSpace,
             GestureDetector(
               onTap: () => Get.back(),
               child: Row(
@@ -43,7 +42,7 @@ class _VerifyDocumentScreenState extends State<VerifyDocumentScreen> {
                     size: 16.sp,
                     color: ColorUtils.Grey400,
                   ),
-                  12.sbW,
+                  12.horizontalSpace,
                   Text(
                     'Back',
                     style: TextStyle(
@@ -55,7 +54,7 @@ class _VerifyDocumentScreenState extends State<VerifyDocumentScreen> {
                 ],
               ),
             ),
-            8.sbH,
+            8.verticalSpace,
             Text(
               "Choose your verification document",
               style: TextStyle(
@@ -72,7 +71,7 @@ class _VerifyDocumentScreenState extends State<VerifyDocumentScreen> {
                 fontWeight: FontWeightUtils.LightRegular,
               ),
             ),
-            32.sbH,
+            32.verticalSpace,
             ...documentOptions.map((doc) {
               return Padding(
                 padding: EdgeInsets.only(bottom: 16.h),
@@ -82,7 +81,7 @@ class _VerifyDocumentScreenState extends State<VerifyDocumentScreen> {
                 ),
               );
             }).toList(),
-            32.sbH,
+            32.verticalSpace,
             Hero(
               tag: 'scan-document',
               child: CommonViewUtils.buildOnboardingButton(

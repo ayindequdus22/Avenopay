@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 extension WidgetExtensions on num {
   Widget get sbH => SizedBox(height: toDouble().h);
 
-  Widget get sbW => SizedBox(width: toDouble().w);
+  Widget get horizontalSpace => SizedBox(width: toDouble().w);
 
   BorderRadius get rnd => BorderRadius.circular(toDouble().r);
 

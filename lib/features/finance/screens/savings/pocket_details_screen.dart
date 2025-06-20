@@ -1,7 +1,6 @@
 import 'package:avenopay/controllers/savings_controller.dart';
 import 'package:avenopay/features/finance/screens/savings/save_money_screen.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -113,7 +112,7 @@ class PocketDetailsScreen extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 20.w),
           child: Column(
             children: [
-              32.sbH,
+              32.verticalSpace,
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
@@ -125,7 +124,7 @@ class PocketDetailsScreen extends StatelessWidget {
                       color: ColorUtils.PrimaryColor,
                     ),
                   ),
-                  80.sbW,
+                  80.horizontalSpace,
                   Center(
                     child: Text(
                       title,
@@ -138,7 +137,7 @@ class PocketDetailsScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              24.sbH,
+              24.verticalSpace,
               Container(
                 padding: EdgeInsets.all(16.w),
                 width: double.infinity,
@@ -177,7 +176,7 @@ class PocketDetailsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    24.sbW,
+                    24.horizontalSpace,
                     Expanded(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -197,7 +196,7 @@ class PocketDetailsScreen extends StatelessWidget {
                                       fontSize: 12.sp,
                                     ),
                                   ),
-                                  4.sbH,
+                                  4.verticalSpace,
                                   Text(
                                     amountSaved,
                                     style: TextStyle(
@@ -208,7 +207,7 @@ class PocketDetailsScreen extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              16.sbH,
+                              16.verticalSpace,
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -220,7 +219,7 @@ class PocketDetailsScreen extends StatelessWidget {
                                       fontSize: 12.sp,
                                     ),
                                   ),
-                                  4.sbH,
+                                  4.verticalSpace,
                                   Text(
                                     deadline,
                                     style: TextStyle(
@@ -248,7 +247,7 @@ class PocketDetailsScreen extends StatelessWidget {
                                       fontSize: 12.sp,
                                     ),
                                   ),
-                                  4.sbH,
+                                  4.verticalSpace,
                                   Text(
                                     targetAmount,
                                     style: TextStyle(
@@ -259,7 +258,7 @@ class PocketDetailsScreen extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              16.sbH,
+                              16.verticalSpace,
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
@@ -271,7 +270,7 @@ class PocketDetailsScreen extends StatelessWidget {
                                       fontSize: 12.sp,
                                     ),
                                   ),
-                                  4.sbH,
+                                  4.verticalSpace,
                                   Text(
                                     reminder,
                                     style: TextStyle(
@@ -290,7 +289,7 @@ class PocketDetailsScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              24.sbH,
+              24.verticalSpace,
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 16.h),
                 child: Row(
@@ -322,7 +321,7 @@ class PocketDetailsScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    16.sbW,
+                    16.horizontalSpace,
                     Expanded(
                       child: OutlinedButton(
                         onPressed: () {

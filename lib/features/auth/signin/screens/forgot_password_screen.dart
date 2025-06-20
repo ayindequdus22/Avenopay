@@ -3,7 +3,6 @@ import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/common/view/common_widget_utils.dart';
 import 'package:avenopay/features/auth/signup/signup_view_model.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +25,7 @@ class ForgotPasswordScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              32.sbH,
+              32.verticalSpace,
               GestureDetector(
                 onTap: () => Get.back(),
                 child: Row(
@@ -36,7 +35,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                       size: 16.sp,
                       color: ColorUtils.Grey400,
                     ),
-                    12.sbW,
+                    12.horizontalSpace,
                     Text(
                       'Back',
                       style: TextStyle(
@@ -48,7 +47,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              8.sbH,
+              8.verticalSpace,
               Text(
                 "Forgot Password",
                 style: TextStyle(
@@ -57,7 +56,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                   color: ColorUtils.Grey900,
                 ),
               ),
-              4.sbH,
+              4.verticalSpace,
               RichText(
                 text: TextSpan(
                   text:
@@ -80,7 +79,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              32.sbH,
+              32.verticalSpace,
               CommonWidgetUtils().buildCreateAccountTextField(
                 context,
                 viewModel,
@@ -92,7 +91,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 TextInputType.emailAddress,
                 null,
               ),
-              32.sbH,
+              32.verticalSpace,
               CommonViewUtils.buildOnboardingButton(
                 onClick: () {
                   Get.snackbar(
@@ -127,7 +126,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                 textColor: ColorUtils.WhiteColor,
               ),
               Spacer(),
-              48.sbH
+              48.verticalSpace
             ],
           ),
         ),

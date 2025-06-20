@@ -1,9 +1,7 @@
 import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/features/auth/signup/screens/verify_password.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -127,7 +125,7 @@ class _EnterPasswordScreenState extends State<EnterPasswordScreen> {
             ),
           ],
         ),
-        12.sbH,
+        12.verticalSpace,
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -139,7 +137,7 @@ class _EnterPasswordScreenState extends State<EnterPasswordScreen> {
             ),
           ],
         ),
-        20.sbH,
+        20.verticalSpace,
       ],
     );
   }
@@ -153,7 +151,7 @@ class _EnterPasswordScreenState extends State<EnterPasswordScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              32.sbH,
+              32.verticalSpace,
               GestureDetector(
                 onTap: () => Get.back(),
                 child: Row(
@@ -163,7 +161,7 @@ class _EnterPasswordScreenState extends State<EnterPasswordScreen> {
                       size: 16.sp,
                       color: ColorUtils.Grey400,
                     ),
-                    12.sbW,
+                    12.horizontalSpace,
                     Text(
                       'Back',
                       style: TextStyle(
@@ -175,7 +173,7 @@ class _EnterPasswordScreenState extends State<EnterPasswordScreen> {
                   ],
                 ),
               ),
-              8.sbH,
+              8.verticalSpace,
               Text(
                 "Enter password, John",
                 style: TextStyle(
@@ -184,7 +182,7 @@ class _EnterPasswordScreenState extends State<EnterPasswordScreen> {
                   color: ColorUtils.Grey900,
                 ),
               ),
-              4.sbH,
+              4.verticalSpace,
               RichText(
                 text: TextSpan(
                   text:
@@ -207,7 +205,7 @@ class _EnterPasswordScreenState extends State<EnterPasswordScreen> {
                   ),
                 ),
               ),
-              64.sbH,
+              64.verticalSpace,
               Center(
                 child: Pinput(
                   controller: _pinController,
@@ -226,7 +224,7 @@ class _EnterPasswordScreenState extends State<EnterPasswordScreen> {
                   ),
                 ),
               ),
-              72.sbH,
+              72.verticalSpace,
               Hero(
                 tag: "get-started-ref",
                 child: CommonViewUtils.buildOnboardingButton(

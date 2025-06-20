@@ -2,7 +2,6 @@ import 'package:avenopay/common/view/common_view_utils.dart';
 import 'package:avenopay/features/auth/signup/screens/verify_email.dart';
 import 'package:avenopay/gen/fonts.gen.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -155,7 +154,7 @@ class _VerifyPasswordScreenState extends State<VerifyPasswordScreen> {
             ),
           ],
         ),
-        12.sbH,
+        12.verticalSpace,
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -167,7 +166,7 @@ class _VerifyPasswordScreenState extends State<VerifyPasswordScreen> {
             ),
           ],
         ),
-        20.sbH,
+        20.verticalSpace,
       ],
     );
   }
@@ -204,7 +203,7 @@ class _VerifyPasswordScreenState extends State<VerifyPasswordScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  32.sbH,
+                  32.verticalSpace,
                   GestureDetector(
                     onTap: () => Get.back(),
                     child: Row(
@@ -214,7 +213,7 @@ class _VerifyPasswordScreenState extends State<VerifyPasswordScreen> {
                           size: 16.sp,
                           color: ColorUtils.Grey400,
                         ),
-                        12.sbW,
+                        12.horizontalSpace,
                         Text(
                           'Back',
                           style: TextStyle(
@@ -226,7 +225,7 @@ class _VerifyPasswordScreenState extends State<VerifyPasswordScreen> {
                       ],
                     ),
                   ),
-                  8.sbH,
+                  8.verticalSpace,
                   Text(
                     "Verify password",
                     style: TextStyle(
@@ -260,7 +259,7 @@ class _VerifyPasswordScreenState extends State<VerifyPasswordScreen> {
                       ),
                     ),
                   ),
-                  64.sbH,
+                  64.verticalSpace,
                   Center(
                     child: Pinput(
                       controller: _pinController,
@@ -282,7 +281,7 @@ class _VerifyPasswordScreenState extends State<VerifyPasswordScreen> {
                       ),
                     ),
                   ),
-                  72.sbH,
+                  72.verticalSpace,
                   Hero(
                     tag: "get-started-ref",
                     child: CommonViewUtils.buildOnboardingButton(

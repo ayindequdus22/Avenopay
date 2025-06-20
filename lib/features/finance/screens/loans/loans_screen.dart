@@ -3,7 +3,6 @@ import 'package:avenopay/controllers/loans_controller.dart';
 import 'package:avenopay/features/finance/screens/loans/loan_offers_screen.dart';
 import 'package:avenopay/gen/fonts.gen.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,7 +37,7 @@ class LoansScreen extends StatelessWidget {
                         color: ColorUtils.PrimaryColor,
                       ),
                     ),
-                    8.sbW,
+                    8.horizontalSpace,
                     Text(
                       'Loans',
                       style: TextStyle(
@@ -59,7 +58,7 @@ class LoansScreen extends StatelessWidget {
                         size: 24.sp,
                       ),
                     ),
-                    16.sbW,
+                    16.horizontalSpace,
                     InkWell(
                       onTap: () {},
                       child: Icon(
@@ -84,7 +83,7 @@ class LoansScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    32.sbH,
+                    32.verticalSpace,
                     Text(
                       'You owe',
                       style: TextStyle(
@@ -93,7 +92,7 @@ class LoansScreen extends StatelessWidget {
                         fontWeight: FontWeightUtils.LightRegular,
                       ),
                     ),
-                    4.sbH,
+                    4.verticalSpace,
                     Obx(() => Text(
                           '₦${NumberFormat('#,##0.00', 'en_US').format(controller.totalOwed)}',
                           style: TextStyle(
@@ -102,7 +101,7 @@ class LoansScreen extends StatelessWidget {
                             color: ColorUtils.Grey900,
                           ),
                         )),
-                    129.sbH,
+                    129.verticalSpace,
                   ],
                 ),
               ),
@@ -135,7 +134,7 @@ class LoansScreen extends StatelessWidget {
                   return Column(
                     children: [
                       _buildLoanHeader(),
-                      16.sbH,
+                      16.verticalSpace,
                       Expanded(
                         child: SingleChildScrollView(
                           child: Column(
@@ -146,7 +145,7 @@ class LoansScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      16.sbH,
+                      16.verticalSpace,
                       _buildLoanOfferSection(),
                     ],
                   );
@@ -177,7 +176,7 @@ class LoansScreen extends StatelessWidget {
             width: 64.w,
             height: 64.h,
           ),
-          32.sbH,
+          32.verticalSpace,
           Text(
             'No active loans',
             style: TextStyle(
@@ -186,7 +185,7 @@ class LoansScreen extends StatelessWidget {
               color: ColorUtils.Grey900,
             ),
           ),
-          8.sbH,
+          8.verticalSpace,
           Text(
             "You haven't taken any loans. Check loan offers to view loans",
             textAlign: TextAlign.center,
@@ -251,7 +250,7 @@ class LoansScreen extends StatelessWidget {
               color: ColorUtils.Purple400,
             ),
           ),
-          16.sbW,
+          16.horizontalSpace,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -271,7 +270,7 @@ class LoansScreen extends StatelessWidget {
                             color: ColorUtils.Grey900,
                           ),
                         ),
-                        4.sbH,
+                        4.verticalSpace,
                         RichText(
                           text: TextSpan(
                             text: 'Paid ',
@@ -316,9 +315,9 @@ class LoansScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                16.sbH,
+                16.verticalSpace,
                 Divider(height: 1, color: Color(0xFFF2F4F7)),
-                16.sbH,
+                16.verticalSpace,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -363,7 +362,7 @@ class LoansScreen extends StatelessWidget {
               color: ColorUtils.Grey900,
             ),
           ),
-          10.sbH,
+          10.verticalSpace,
           Text(
             'Access quick loans to handle your urgent needs or grab new opportunities.',
             style: TextStyle(
@@ -372,14 +371,14 @@ class LoansScreen extends StatelessWidget {
               fontSize: 16.sp,
             ),
           ),
-          25.sbH,
+          25.verticalSpace,
           CommonViewUtils.buildOnboardingButton(
             text: 'Check loan offers',
             color: ColorUtils.PrimaryColor,
             textColor: ColorUtils.WhiteColor,
             onClick: () => Get.to(() => LoanOffersScreen()),
           ),
-          24.sbH,
+          24.verticalSpace,
         ],
       ),
     );

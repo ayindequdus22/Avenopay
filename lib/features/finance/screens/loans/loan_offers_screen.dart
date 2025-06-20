@@ -1,7 +1,8 @@
 // lib/features/finance/screens/loans/loan_offers_screen.dart
 import 'package:avenopay/controllers/loans_controller.dart';
+import 'package:avenopay/features/auth/signin/screens/welcome_screen.dart';
+import 'package:avenopay/features/finance/screens/loans/overdraft_screen.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -35,7 +36,7 @@ class LoanOffersScreen extends StatelessWidget {
                         color: ColorUtils.PrimaryColor,
                       ),
                     ),
-                    8.sbW,
+                    8.horizontalSpace,
                     Text(
                       'Offers',
                       style: TextStyle(
@@ -56,7 +57,7 @@ class LoanOffersScreen extends StatelessWidget {
                         size: 24.sp,
                       ),
                     ),
-                    16.sbW,
+                    16.horizontalSpace,
                     InkWell(
                       onTap: () {},
                       child: Icon(
@@ -77,7 +78,7 @@ class LoanOffersScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            24.sbH,
+            24.verticalSpace,
             Text(
               'What type of loan so you like?',
               style: TextStyle(
@@ -86,11 +87,11 @@ class LoanOffersScreen extends StatelessWidget {
                 color: ColorUtils.Grey900,
               ),
             ),
-            8.sbH,
+            8.verticalSpace,
             Expanded(
               child: Obx(() => ListView.separated(
                     itemCount: controller.loanOffers.length,
-                    separatorBuilder: (context, index) => 16.sbH,
+                    separatorBuilder: (context, index) => 16.verticalSpace,
                     itemBuilder: (context, index) {
                       final offer = controller.loanOffers[index];
                       return _buildLoanOfferCard(offer);
@@ -104,61 +105,66 @@ class LoanOffersScreen extends StatelessWidget {
   }
 
   Widget _buildLoanOfferCard(LoanOffer offer) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 16.w,
-        vertical: 16.h,
-      ),
-      decoration: BoxDecoration(
-        color: ColorUtils.WhiteColor,
-        borderRadius: BorderRadius.circular(8.r),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 48.w,
-            height: 48.h,
-            decoration: BoxDecoration(
-              color: ColorUtils().BackgroundColor,
-              borderRadius: BorderRadius.circular(8.r),
+    return GestureDetector(
+      onTap: () {
+        Get.to(() => Overdraft());
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: 16.w,
+          vertical: 16.h,
+        ),
+        decoration: BoxDecoration(
+          color: ColorUtils.WhiteColor,
+          borderRadius: BorderRadius.circular(8.r),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 48.w,
+              height: 48.h,
+              decoration: BoxDecoration(
+                color: ColorUtils().BackgroundColor,
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+              child: Icon(
+                offer.icon,
+                size: 24.sp,
+                color: ColorUtils.Purple400,
+              ),
             ),
-            child: Icon(
-              offer.icon,
+            16.horizontalSpace,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    offer.title,
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeightUtils.Regular,
+                      color: ColorUtils.Grey900,
+                    ),
+                  ),
+                  4.verticalSpace,
+                  Text(
+                    offer.description,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      fontWeight: FontWeightUtils.LightRegular,
+                      color: ColorUtils.Grey400,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.chevron_right,
               size: 24.sp,
-              color: ColorUtils.Purple400,
+              color: ColorUtils.Grey500,
             ),
-          ),
-          16.sbW,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  offer.title,
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeightUtils.Regular,
-                    color: ColorUtils.Grey900,
-                  ),
-                ),
-                4.sbH,
-                Text(
-                  offer.description,
-                  style: TextStyle(
-                    fontSize: 12.sp,
-                    fontWeight: FontWeightUtils.LightRegular,
-                    color: ColorUtils.Grey400,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Icon(
-            Icons.chevron_right,
-            size: 24.sp,
-            color: ColorUtils.Grey500,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

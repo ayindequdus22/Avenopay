@@ -1,5 +1,4 @@
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -58,7 +57,7 @@ class _PocketSettingsScreenState extends State<PocketSettingsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              32.sbH,
+              32.verticalSpace,
               InkWell(
                 onTap: () => Get.back(),
                 child: Row(
@@ -68,7 +67,7 @@ class _PocketSettingsScreenState extends State<PocketSettingsScreen> {
                       size: 16.sp,
                       color: ColorUtils.Grey400,
                     ),
-                    12.sbW,
+                    12.horizontalSpace,
                     Text(
                       'Back',
                       style: TextStyle(
@@ -80,7 +79,7 @@ class _PocketSettingsScreenState extends State<PocketSettingsScreen> {
                   ],
                 ),
               ),
-              8.sbH,
+              8.verticalSpace,
               Text(
                 'Pocket Settings',
                 style: TextStyle(
@@ -89,7 +88,7 @@ class _PocketSettingsScreenState extends State<PocketSettingsScreen> {
                   fontWeight: FontWeightUtils.Regular,
                 ),
               ),
-              24.sbH,
+              24.verticalSpace,
               buildSettingsContainer(
                 label: 'Allow AI Reminders',
                 switchValue: _allowAIReminders,
@@ -99,7 +98,7 @@ class _PocketSettingsScreenState extends State<PocketSettingsScreen> {
                   });
                 },
               ),
-              24.sbH,
+              24.verticalSpace,
               buildSettingsContainer(
                 label: 'Safelock',
                 switchValue: _safelock,
@@ -109,7 +108,7 @@ class _PocketSettingsScreenState extends State<PocketSettingsScreen> {
                   });
                 },
               ),
-              16.sbH,
+              16.verticalSpace,
               Container(
                 padding: EdgeInsets.all(16.w),
                 decoration: BoxDecoration(
@@ -124,7 +123,7 @@ class _PocketSettingsScreenState extends State<PocketSettingsScreen> {
                       size: 24.sp,
                       color: ColorUtils.Grey400,
                     ),
-                    12.sbW,
+                    12.horizontalSpace,
                     Flexible(
                       child: Text(
                         'Turn on Safelock to restrict withdrawals until your target is met. This helps you avoid spending your savings on the wrong things.',

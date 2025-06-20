@@ -1,6 +1,5 @@
 import 'package:avenopay/controllers/home_controller.dart';
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,7 +35,7 @@ class CurrencyBottomSheet extends StatelessWidget {
               color: ColorUtils.Grey900,
             ),
           ),
-          16.sbH,
+          16.verticalSpace,
           Obx(
             () => Column(
               children: controller.currencies.map((currency) {
@@ -64,7 +63,7 @@ class CurrencyBottomSheet extends StatelessWidget {
                             ),
                           ),
                         ),
-                        16.sbW,
+                        16.horizontalSpace,
                         // Currency Name and Code
                         Expanded(
                           child: Text(

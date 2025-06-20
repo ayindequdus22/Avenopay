@@ -1,5 +1,4 @@
 import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
 import 'package:avenopay/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -95,13 +94,13 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                   isSelected: _selectedTimeFrame == 0,
                   onTap: () => setState(() => _selectedTimeFrame = 0),
                 ),
-                8.sbW,
+                8.horizontalSpace,
                 FilterTab(
                   label: 'Last 2 Months',
                   isSelected: _selectedTimeFrame == 1,
                   onTap: () => setState(() => _selectedTimeFrame = 1),
                 ),
-                8.sbW,
+                8.horizontalSpace,
                 FilterTab(
                   label: 'Custom',
                   isSelected: _selectedTimeFrame == 2,
@@ -253,7 +252,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            31.sbH,
+            31.verticalSpace,
             Container(
               padding: EdgeInsets.all(8.w),
               decoration: BoxDecoration(
@@ -291,7 +290,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                                 color: ColorUtils.Red500,
                                 size: 18.sp,
                               ),
-                              4.sbW,
+                              4.horizontalSpace,
                               Text(
                                 'Income is less than expenses',
                                 style: TextStyle(
@@ -306,7 +305,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                       ],
                     ],
                   ),
-                  8.sbH,
+                  8.verticalSpace,
                   LinearProgressIndicator(
                     value: expenses / (income),
                     backgroundColor: ColorUtils.Purple50,
@@ -316,7 +315,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                     minHeight: 8.h,
                     borderRadius: BorderRadius.circular(8.r),
                   ),
-                  8.sbH,
+                  8.verticalSpace,
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -330,7 +329,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                               fontWeight: FontWeightUtils.LightRegular,
                             ),
                           ),
-                          8.sbW,
+                          8.horizontalSpace,
                           Text(
                             '₦${expenses.toStringAsFixed(2)}',
                             style: TextStyle(
@@ -365,7 +364,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                       ),
                     ],
                   ),
-                  24.sbH,
+                  24.verticalSpace,
                   Container(
                     height: 225.h,
                     child: BarChart(
@@ -469,9 +468,9 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                 ],
               ),
             ),
-            24.sbH,
+            24.verticalSpace,
             _buildPieChartSection('Income Distribution', incomePieItems, total),
-            24.sbH,
+            24.verticalSpace,
             _buildPieChartSection(
                 'Expenses Distribution', expensesPieItems, total),
           ],
@@ -502,7 +501,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               fontWeight: FontWeightUtils.LightBold,
             ),
           ),
-          8.sbH,
+          8.verticalSpace,
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -528,7 +527,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                   ),
                 ),
               ),
-              16.sbW,
+              16.horizontalSpace,
               Expanded(
                 child: Column(
                   // crossAxisAlignment: CrossAxisAlignment.start,
@@ -546,7 +545,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                               fontWeight: FontWeightUtils.Regular,
                             ),
                           ),
-                          4.sbW,
+                          4.horizontalSpace,
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -559,7 +558,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                                   borderRadius: BorderRadius.circular(4.r),
                                 ),
                               ),
-                              4.sbW,
+                              4.horizontalSpace,
                               Text(
                                 item.category,
                                 style: TextStyle(
@@ -590,7 +589,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            16.sbH,
+            16.verticalSpace,
             Container(
               padding: EdgeInsets.all(16.w),
               decoration: BoxDecoration(
@@ -615,7 +614,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                       fontWeight: FontWeightUtils.LightRegular,
                     ),
                   ),
-                  8.sbH,
+                  8.verticalSpace,
                   TextField(
                     controller: _startDateController,
                     decoration: InputDecoration(
@@ -633,7 +632,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                       ),
                     ),
                   ),
-                  16.sbH,
+                  16.verticalSpace,
                   Text(
                     'End Date',
                     style: TextStyle(
@@ -642,7 +641,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                       fontWeight: FontWeightUtils.LightRegular,
                     ),
                   ),
-                  8.sbH,
+                  8.verticalSpace,
                   TextField(
                     controller: _endDateController,
                     decoration: InputDecoration(
@@ -663,7 +662,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                 ],
               ),
             ),
-            24.sbH,
+            24.verticalSpace,
             Container(
               padding: EdgeInsets.all(16.w),
               decoration: BoxDecoration(
@@ -688,7 +687,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                       fontWeight: FontWeightUtils.LightBold,
                     ),
                   ),
-                  16.sbH,
+                  16.verticalSpace,
                   _buildExpenseCheckbox('Transfer to bank', '₦205,000,000', 0),
                   _buildExpenseCheckbox('Airtime', '₦100,000', 1),
                   _buildExpenseCheckbox('Betting', '₦50,000', 2),
@@ -696,7 +695,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                 ],
               ),
             ),
-            24.sbH,
+            24.verticalSpace,
             Container(
               padding: EdgeInsets.all(16.w),
               decoration: BoxDecoration(
@@ -721,7 +720,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                       fontWeight: FontWeightUtils.LightRegular,
                     ),
                   ),
-                  8.sbH,
+                  8.verticalSpace,
                   Container(
                     height: 200.h,
                     decoration: BoxDecoration(
@@ -768,7 +767,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               activeColor: ColorUtils.PrimaryColor,
             ),
           ),
-          12.sbW,
+          12.horizontalSpace,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -805,7 +804,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          24.sbH,
+          24.verticalSpace,
           Text(
             'Income',
             style: TextStyle(
@@ -814,7 +813,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               fontSize: 16.sp,
             ),
           ),
-          8.sbH,
+          8.verticalSpace,
           Container(
             decoration: BoxDecoration(
               color: ColorUtils.WhiteColor,
@@ -998,7 +997,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               ],
             ),
           ),
-          32.sbH,
+          32.verticalSpace,
           Text(
             'Expenses',
             style: TextStyle(
@@ -1007,7 +1006,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               fontSize: 16.sp,
             ),
           ),
-          8.sbH,
+          8.verticalSpace,
           Container(
             decoration: BoxDecoration(
               color: ColorUtils.WhiteColor,
@@ -1275,7 +1274,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          24.sbH,
+          24.verticalSpace,
           Text(
             'Income',
             style: TextStyle(
@@ -1284,7 +1283,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               fontSize: 16.sp,
             ),
           ),
-          8.sbH,
+          8.verticalSpace,
           Container(
             decoration: BoxDecoration(
               color: ColorUtils.WhiteColor,
@@ -1468,7 +1467,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               ],
             ),
           ),
-          32.sbH,
+          32.verticalSpace,
           Text(
             'Expenses',
             style: TextStyle(
@@ -1477,7 +1476,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               fontSize: 16.sp,
             ),
           ),
-          8.sbH,
+          8.verticalSpace,
           Container(
             decoration: BoxDecoration(
               color: ColorUtils.WhiteColor,
@@ -1756,14 +1755,14 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                   onTap: () =>
                       setState(() => _selectedLeaderboardTimeFrame = 0),
                 ),
-                8.sbW,
+                8.horizontalSpace,
                 FilterTab(
                   label: 'Last 2 Months',
                   isSelected: _selectedLeaderboardTimeFrame == 1,
                   onTap: () =>
                       setState(() => _selectedLeaderboardTimeFrame = 1),
                 ),
-                8.sbW,
+                8.horizontalSpace,
                 FilterTab(
                   label: 'Custom',
                   isSelected: _selectedLeaderboardTimeFrame == 2,

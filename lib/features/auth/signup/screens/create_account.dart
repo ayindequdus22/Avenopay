@@ -32,7 +32,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  20.sbH,
+                  20.verticalSpace,
                   Text(
                     'NEW USERS',
                     style: TextStyle(
@@ -74,7 +74,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       ),
                     ),
                   ),
-                  32.sbH,
+                  32.verticalSpace,
                   CommonWidgetUtils().buildCreateAccountTextField(
                     context,
                     viewModel,
@@ -86,7 +86,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     TextInputType.emailAddress,
                     null,
                   ),
-                  32.sbH,
+                  32.verticalSpace,
                   Hero(
                     tag: "get-started-ref",
                     child: CommonViewUtils.buildOnboardingButton(
