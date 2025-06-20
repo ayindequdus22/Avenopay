@@ -1,5 +1,5 @@
-import 'package:avenopay/features/auth/signup/signup_view_model.dart';
-import 'package:avenopay/features/onboarding/onboarding_view_model.dart';
+import 'package:avenotrust/features/auth/signup/signup_view_model.dart';
+import 'package:avenotrust/features/onboarding/onboarding_view_model.dart';
 import 'package:get/get.dart';
 
 import 'base/base_view_model.dart';

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:avenopay/data/sharedPreference/shared_preference_helper.dart';
+import 'package:avenotrust/data/sharedPreference/shared_preference_helper.dart';
 
 import '../common/model/api_response_model.dart';
 import 'api/api_helper.dart';
@@ -12,7 +12,8 @@ class AppDataManager implements DataManager {
   final SharedPreferenceHelper sharedPreferenceHelper;
   final DatabaseHelper databaseHelper;
 
-  AppDataManager(this.apiHelper, this.sharedPreferenceHelper, this.databaseHelper);
+  AppDataManager(
+      this.apiHelper, this.sharedPreferenceHelper, this.databaseHelper);
 
   @override
   bool getOnBoardingState() {

@@ -1,9 +1,9 @@
-import 'package:avenopay/features/home/home_screen.dart';
-import 'package:avenopay/features/services/services_screen.dart'; // Placeholder for ServicesScreen
-import 'package:avenopay/features/finance/finance_screen.dart'; // Placeholder for FinanceScreen
-import 'package:avenopay/features/cards/cards_screen.dart'; // Placeholder for CardsScreen
-import 'package:avenopay/features/profile/profile_screen.dart'; // Placeholder for MeScreen
-import 'package:avenopay/utils/color_utils.dart';
+import 'package:avenotrust/features/home/home_screen.dart';
+import 'package:avenotrust/features/services/services_screen.dart'; // Placeholder for ServicesScreen
+import 'package:avenotrust/features/finance/finance_screen.dart'; // Placeholder for FinanceScreen
+import 'package:avenotrust/features/cards/cards_screen.dart'; // Placeholder for CardsScreen
+import 'package:avenotrust/features/profile/profile_screen.dart'; // Placeholder for MeScreen
+import 'package:avenotrust/utils/color_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

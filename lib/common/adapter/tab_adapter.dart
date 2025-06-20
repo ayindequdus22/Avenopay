@@ -1,4 +1,4 @@
-import 'package:avenopay/common/model/tab_model.dart';
+import 'package:avenotrust/common/model/tab_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -13,7 +13,12 @@ class TabAdapter extends StatelessWidget {
   final TabModel tabModel;
   final Function(TabModel) onItemClickListener;
 
-  TabAdapter({required this.index, required this.length, required this.selectedTabIndex, required this.tabModel, required this.onItemClickListener});
+  TabAdapter(
+      {required this.index,
+      required this.length,
+      required this.selectedTabIndex,
+      required this.tabModel,
+      required this.onItemClickListener});
 
   @override
   Widget build(BuildContext context) {
@@ -30,11 +35,29 @@ class TabAdapter extends StatelessWidget {
           onTap: () {
             onItemClickListener(tabModel);
           },
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            Text(tabModel.title, style: TextStyle(fontSize: 15, color: (index == selectedTabIndex) ? ColorUtils().ActiveColor : ColorUtils().InActiveColor, fontWeight: (index == selectedTabIndex) ? FontWeightUtils.Bold : FontWeightUtils.Regular)),
-            SizedBox(height: 8),
-            (index == selectedTabIndex) ? SizedBox(width: 12.w * tabModel.title.length, child: Divider(color: ColorUtils().ActiveColor, thickness: 2.5, height: 0)) : SizedBox.shrink()
-          ])),
+          child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(tabModel.title,
+                    style: TextStyle(
+                        fontSize: 15,
+                        color: (index == selectedTabIndex)
+                            ? ColorUtils().ActiveColor
+                            : ColorUtils().InActiveColor,
+                        fontWeight: (index == selectedTabIndex)
+                            ? FontWeightUtils.Bold
+                            : FontWeightUtils.Regular)),
+                SizedBox(height: 8),
+                (index == selectedTabIndex)
+                    ? SizedBox(
+                        width: 12.w * tabModel.title.length,
+                        child: Divider(
+                            color: ColorUtils().ActiveColor,
+                            thickness: 2.5,
+                            height: 0))
+                    : SizedBox.shrink()
+              ])),
     );
   }
 }

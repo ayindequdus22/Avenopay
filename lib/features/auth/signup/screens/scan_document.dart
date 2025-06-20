@@ -1,8 +1,8 @@
 import 'dart:async';
-import 'package:avenopay/common/view/common_view_utils.dart';
-import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
-import 'package:avenopay/utils/font_weight_utils.dart';
+import 'package:avenotrust/common/view/common_view_utils.dart';
+import 'package:avenotrust/utils/color_utils.dart';
+import 'package:avenotrust/utils/extensions.dart';
+import 'package:avenotrust/utils/font_weight_utils.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

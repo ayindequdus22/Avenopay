@@ -4,10 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import 'package:icons_plus/icons_plus.dart';
-import 'package:avenopay/common/adapter/tab_adapter.dart';
-import 'package:avenopay/common/model/bottom_sheet_picker_model.dart';
-import 'package:avenopay/common/view/bottom_sheet_view_utils.dart';
-// import 'package:avenopay/utils/extensions.dart';
+import 'package:avenotrust/common/adapter/tab_adapter.dart';
+import 'package:avenotrust/common/model/bottom_sheet_picker_model.dart';
+import 'package:avenotrust/common/view/bottom_sheet_view_utils.dart';
+// import 'package:avenotrust/utils/extensions.dart';
 import 'package:pinput/pinput.dart';
 
 import '../../base/base_view_model.dart';
@@ -210,7 +210,8 @@ class CommonWidgetUtils<T extends BaseViewModel> {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 13.w),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8.r), color: ColorUtils().BackgroundOverlayColor),
+          borderRadius: BorderRadius.circular(8.r),
+          color: ColorUtils().BackgroundOverlayColor),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         CommonViewUtils.buildTextFieldTitle(title, null),
         5.verticalSpace,

@@ -1,6 +1,6 @@
 // lib/features/home/widgets/transaction_widget.dart
-import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/font_weight_utils.dart';
+import 'package:avenotrust/utils/color_utils.dart';
+import 'package:avenotrust/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

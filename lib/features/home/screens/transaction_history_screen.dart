@@ -1,9 +1,9 @@
-import 'package:avenopay/controllers/home_controller.dart';
-import 'package:avenopay/features/home/screens/download_statement_screen.dart';
-import 'package:avenopay/features/home/screens/statistics_screen.dart';
-import 'package:avenopay/features/home/widgets/transaction_widget.dart';
-import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/font_weight_utils.dart';
+import 'package:avenotrust/controllers/home_controller.dart';
+import 'package:avenotrust/features/home/screens/download_statement_screen.dart';
+import 'package:avenotrust/features/home/screens/statistics_screen.dart';
+import 'package:avenotrust/features/home/widgets/transaction_widget.dart';
+import 'package:avenotrust/utils/color_utils.dart';
+import 'package:avenotrust/utils/font_weight_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

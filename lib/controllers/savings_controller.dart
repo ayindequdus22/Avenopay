@@ -1,4 +1,4 @@
-import 'package:avenopay/utils/color_utils.dart';
+import 'package:avenotrust/utils/color_utils.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 

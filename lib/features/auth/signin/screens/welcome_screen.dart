@@ -1,10 +1,10 @@
-import 'package:avenopay/common/view/bottom_sheet_view_utils.dart';
-import 'package:avenopay/common/view/common_view_utils.dart';
-import 'package:avenopay/features/auth/signin/screens/forgot_password_screen.dart';
-import 'package:avenopay/features/auth/signin/screens/verify_identity_screen.dart';
-import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/font_weight_utils.dart';
-import 'package:avenopay/utils/route_constants.dart';
+import 'package:avenotrust/common/view/bottom_sheet_view_utils.dart';
+import 'package:avenotrust/common/view/common_view_utils.dart';
+import 'package:avenotrust/features/auth/signin/screens/forgot_password_screen.dart';
+import 'package:avenotrust/features/auth/signin/screens/verify_identity_screen.dart';
+import 'package:avenotrust/utils/color_utils.dart';
+import 'package:avenotrust/utils/font_weight_utils.dart';
+import 'package:avenotrust/utils/route_constants.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

@@ -1,6 +1,6 @@
-import 'package:avenopay/gen/assets.gen.dart';
-import 'package:avenopay/utils/color_utils.dart';
-import 'package:avenopay/utils/route_constants.dart';
+import 'package:avenotrust/gen/assets.gen.dart';
+import 'package:avenotrust/utils/color_utils.dart';
+import 'package:avenotrust/utils/route_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

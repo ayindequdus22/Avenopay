@@ -1,26 +1,26 @@
 import 'dart:io';
 
-import 'package:avenopay/common/model/category_model.dart';
-import 'package:avenopay/common/model/empty_view_error_model.dart';
-import 'package:avenopay/common/model/image_upload_response_model.dart';
-import 'package:avenopay/common/model/product_model.dart';
-import 'package:avenopay/common/view/bottom_sheet_view_utils.dart';
-import 'package:avenopay/common/view/common_view_utils.dart';
-import 'package:avenopay/common/view/empty_view_error.dart';
-import 'package:avenopay/data/api/env/env.dart';
-import 'package:avenopay/utils/common_utils.dart';
-import 'package:avenopay/utils/display_utils.dart';
-import 'package:avenopay/utils/extensions.dart';
-import 'package:avenopay/utils/font_weight_utils.dart';
-import 'package:avenopay/utils/network_utils.dart';
-import 'package:avenopay/utils/route_constants.dart';
-import 'package:avenopay/utils/rx_data_stream.dart';
+import 'package:avenotrust/common/model/category_model.dart';
+import 'package:avenotrust/common/model/empty_view_error_model.dart';
+import 'package:avenotrust/common/model/image_upload_response_model.dart';
+import 'package:avenotrust/common/model/product_model.dart';
+import 'package:avenotrust/common/view/bottom_sheet_view_utils.dart';
+import 'package:avenotrust/common/view/common_view_utils.dart';
+import 'package:avenotrust/common/view/empty_view_error.dart';
+import 'package:avenotrust/data/api/env/env.dart';
+import 'package:avenotrust/utils/common_utils.dart';
+import 'package:avenotrust/utils/display_utils.dart';
+import 'package:avenotrust/utils/extensions.dart';
+import 'package:avenotrust/utils/font_weight_utils.dart';
+import 'package:avenotrust/utils/network_utils.dart';
+import 'package:avenotrust/utils/route_constants.dart';
+import 'package:avenotrust/utils/rx_data_stream.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:avenopay/common/model/bottom_sheet_picker_model.dart';
+import 'package:avenotrust/common/model/bottom_sheet_picker_model.dart';
 import 'package:retrofit/retrofit.dart';
 import '../common/model/network_error_model.dart';
 import '../data/data_manager.dart';
@@ -54,7 +54,8 @@ class BaseViewModel<T> extends GetxController {
   TextEditingController otpCodeController = TextEditingController();
   TextEditingController searchController = TextEditingController();
   Rxn<TabController> tabController = Rxn();
-  Rxn<BottomSheetPickerModel> bottomSheetPickerListener = Rxn<BottomSheetPickerModel>();
+  Rxn<BottomSheetPickerModel> bottomSheetPickerListener =
+      Rxn<BottomSheetPickerModel>();
   final ScrollController scrollController = ScrollController();
   RxBool isAppBarCollapse = false.obs;
   RxString emailValidation = "".obs;
@@ -108,7 +109,9 @@ class BaseViewModel<T> extends GetxController {
     RxDataStream.getApiNetworkCache(
         viewModel: this,
         apiNetworkCacheName: 'all-products',
-        dataModel: (apiNetworkCache) => RxDataStream.getApiNetworkCacheData(apiNetworkCache: apiNetworkCache, dataModel: (dataModel) => ProductResponse.fromJson(dataModel)),
+        dataModel: (apiNetworkCache) => RxDataStream.getApiNetworkCacheData(
+            apiNetworkCache: apiNetworkCache,
+            dataModel: (dataModel) => ProductResponse.fromJson(dataModel)),
         listen: (cacheResponseModel) {
           if (cacheResponseModel != null) {
             productList.value = cacheResponseModel.data.products;

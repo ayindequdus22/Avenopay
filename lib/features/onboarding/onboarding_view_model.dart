@@ -1,4 +1,4 @@
-import 'package:avenopay/base/base_view_model.dart';
+import 'package:avenotrust/base/base_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
@@ -8,7 +8,7 @@ class OnboardingViewModel extends BaseViewModel {
   RxInt currentPageIndex = 0.obs;
 
   double getProgressIndent(int currentPageIndex) {
-    Logger().f(currentPageIndex ==2);
+    Logger().f(currentPageIndex == 2);
     if (currentPageIndex == 0)
       return 0.6;
     else if (currentPageIndex == 1)
