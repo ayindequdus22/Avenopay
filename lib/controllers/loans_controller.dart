@@ -10,6 +10,13 @@ class LoansController extends GetxController {
   final RxList<SmsMessage> smsMessages = <SmsMessage>[].obs;
   final RxDouble totalCredits = 0.0.obs;
 
+  final amount = 0.0.obs;
+  final duration = 0.0.obs;
+  final interestRate = 0.00;
+  final isChecked = false.obs;
+
+  double get totalDue => amount.value * (1 + interestRate);
+
   @override
   void onInit() {
     super.onInit();
