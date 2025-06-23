@@ -1,5 +1,6 @@
 import 'package:avenotrust/controllers/loans_controller.dart';
 import 'package:avenotrust/features/finance/screens/loans/overdraft_screen.dart';
+import 'package:avenotrust/models/loan_model.dart';
 import 'package:avenotrust/utils/color_utils.dart';
 import 'package:avenotrust/utils/font_weight_utils.dart';
 import 'package:flutter/material.dart';
