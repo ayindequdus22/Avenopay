@@ -1,5 +1,6 @@
 import 'package:avenotrust/common/view/common_view_utils.dart';
 import 'package:avenotrust/controllers/loans_controller.dart';
+import 'package:avenotrust/features/finance/screens/loans/loan_requests/success.dart';
 import 'package:avenotrust/utils/color_utils.dart';
 import 'package:avenotrust/utils/font_weight_utils.dart';
 import 'package:flutter/gestures.dart';
@@ -287,24 +288,27 @@ class _OverdraftState extends State<Overdraft> {
               ],
             ),
             24.verticalSpace,
-            CommonViewUtils.buildOnboardingButton(
-              text: 'Continue',
-              color: ColorUtils.PrimaryColor,
-              textColor: ColorUtils.WhiteColor,
-              onClick: () {
-                if (isChecked) {
-                  RequestSMSPermission();
-                } else {
-                  Get.snackbar(
-                    "Agreement Required",
-                    "Please agree to the terms to continue.",
-                    snackPosition: SnackPosition.BOTTOM,
-                    backgroundColor: ColorUtils.Red50,
-                    colorText: ColorUtils.Grey50,
-                  );
-                }
-              },
-            ),
+            // CommonViewUtils.buildOnboardingButton(
+            //   text: 'Continue',
+            //   color: ColorUtils.PrimaryColor,
+            //   textColor: ColorUtils.WhiteColor,
+            //   onClick: () {
+            //     if (isChecked) {
+            //       RequestSMSPermission();
+            //     } else {
+            //       Get.snackbar(
+            //         "Agreement Required",
+            //         "Please agree to the terms to continue.",
+            //         snackPosition: SnackPosition.BOTTOM,
+            //         backgroundColor: ColorUtils.Red50,
+            //         colorText: ColorUtils.Grey50,
+            //       );
+            //     }
+            //   },
+            // ),
+            TextButton(
+                onPressed: () => Get.to(LoanRequestSuccess()),
+                child: Text("Helloe")),
             24.verticalSpace,
           ],
         ),

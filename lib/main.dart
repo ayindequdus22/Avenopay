@@ -30,7 +30,7 @@ import 'view_model_provider_factory.dart';
 
 Future<void> main() async {
   final binding = WidgetsFlutterBinding.ensureInitialized();
-  GestureBinding.instance?.resamplingEnabled = true;
+  GestureBinding.instance.resamplingEnabled = true;
   binding.deferFirstFrame();
   binding.addPostFrameCallback((_) async {
     BuildContext context = binding.rootElement as BuildContext;
@@ -92,7 +92,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance!.addObserver(this);
+    WidgetsBinding.instance.addObserver(this);
   }
 
   @override
@@ -105,7 +105,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
   @override
   void dispose() {
-    WidgetsBinding.instance!.removeObserver(this);
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
